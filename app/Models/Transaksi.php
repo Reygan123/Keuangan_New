@@ -49,7 +49,7 @@ class Transaksi extends Model
 
     public function invoice()
     {
-        return $this->hasMany(Invoice::class, 'id');
+        return $this->hasMany(Invoice::class, 'transaksi_id');
     }
     public function receipt()
     {

@@ -138,7 +138,7 @@
 
                 <!-- Dropdown Dokumen (Apple-style clean disclosure) -->
                 @php
-                $isDokumenActive = request()->routeIs(['admin.invoices.*', 'admin.receipts.*', 'admin.kuitansi.*', 'admin.nota.*']);
+                $isDokumenActive = request()->routeIs(['admin.invoices.*', 'admin.receipts.*', 'admin.kuitansi.*', 'admin.nota.*', 'admin.faktur.*', 'admin.penawaran.*']);
                 @endphp
                 <div x-data="{ open: {{ $isDokumenActive ? 'true' : 'false' }} }">
                     <button @click="open = !open; if(window.innerWidth >= 1024) { sidebarExpanded = true; sidebarHovered = false; }"
@@ -175,6 +175,10 @@
                             class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.kuitansi.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Kuitansi</a>
                         <a href="{{ route('admin.nota.index') }}" 
                             class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.nota.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Nota</a>
+                        <a href="{{ route('admin.faktur.index') }}" 
+                            class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.faktur.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Faktur</a>
+                        <a href="{{ route('admin.penawaran.index') }}" 
+                            class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.penawaran.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Surat Penawaran</a>
                     </div>
                 </div>
 

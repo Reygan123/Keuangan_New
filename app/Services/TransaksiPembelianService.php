@@ -126,14 +126,24 @@ class TransaksiPembelianService
         $isKredit = $transaksi->akunPayment->klasifikasi === 'KEWAJIBAN';
 
        if ($isKredit) {
+        $usaha = \App\Models\Usaha::find($transaksi->usaha_id);
+        $tipeInvoice = \App\Models\Invoice::defaultTypeForUsaha($usaha);
+        $defaults = \App\Models\Invoice::defaultsForType($tipeInvoice, $usaha);
         Invoice::create([
             'transaksi_id' => $transaksi->id,
+            'usaha_id' => $transaksi->usaha_id,
+            'tipe_invoice' => $tipeInvoice,
+            'dari_nama' => $defaults['dari_nama'],
+            'dari_alamat' => $defaults['dari_alamat'],
+            'nama_bank' => $defaults['nama_bank'],
+            'nomor_rekening' => $defaults['nomor_rekening'],
+            'atas_nama_rekening' => $defaults['atas_nama_rekening'],
             'nomor_invoice' => $this->generateNomorDokumen('INV-PBL'),
+            'tanggal_invoice' => Carbon::parse($transaksi->tanggal)->format('Y-m-d'),
             'tanggal_jatuh_tempo' => Carbon::parse($transaksi->tanggal)->addDays(30),
-            'jumlah_pajak' => $totalPajak,   // ← sekarang terisi
+            'jumlah_pajak' => $totalPajak,
             'terms_pembayaran' => '30 hari',
             'status_invoice' => 'unpaid',
-            'usaha_id' => $transaksi->usaha_id,
         ]);
     } else {
             Nota::create([
@@ -144,14 +154,24 @@ class TransaksiPembelianService
                 'usaha_id' => $transaksi->usaha_id,
             ]);
 
+            $tipeKuitansi = \App\Models\Kuitansi::defaultTypeForUsaha($usaha);
+            $kwDefaults = \App\Models\Kuitansi::defaultsForType($tipeKuitansi);
             Kuitansi::create([
                 'transaksi_id' => $transaksi->id,
+                'usaha_id' => $transaksi->usaha_id,
+                'tipe_kuitansi' => $tipeKuitansi,
+                'dari_nama' => $kwDefaults['dari_nama'],
+                'no_rekening' => $kwDefaults['no_rekening'],
+                'dari_alamat' => $kwDefaults['dari_alamat'],
                 'nomor_kuitansi' => $this->generateNomorDokumen('KUIT-PBL'),
                 'tanggal_pembayaran' => $transaksi->tanggal,
+                'telah_terima_dari' => $transaksi->supplier?->nama,
                 'metode_pembayaran' => 'transfer',
                 'jumlah_dibayar' => $transaksi->jumlah,
-                'tanda_tangan_penerima' => 'Supplier',
-                'usaha_id' => $transaksi->usaha_id,
+                'untuk_pembayaran' => $transaksi->keterangan,
+                'tanda_tangan_penerima' => $kwDefaults['tanda_tangan_penerima'],
+                'label_penandatangan' => $kwDefaults['label_penandatangan'],
+                'jabatan_penandatangan' => $kwDefaults['jabatan_penandatangan'],
             ]);
         }
     }

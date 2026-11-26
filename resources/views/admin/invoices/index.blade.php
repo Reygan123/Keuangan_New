@@ -6,7 +6,7 @@
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
             <h1 class="text-[24px] font-bold text-[#0F172A] leading-tight">Daftar Invoice</h1>
-            <p class="text-[14px] text-[#64748B] mt-1">Kelola data tagihan dan invoice</p>
+            <p class="text-[14px] text-[#64748B] mt-1">Kelola data tagihan dan invoice (Hexa &amp; Jatidiri)</p>
         </div>
         <a href="{{ route('admin.invoices.create', ['usaha_id' => $currentUsaha?->id]) }}" class="w-full md:w-auto bg-[#3B41E3] hover:bg-[#343AC7] text-white font-semibold px-4 py-2.5 rounded-xl transition-colors duration-200 shadow-sm flex items-center justify-center gap-2 text-[13px]">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -31,36 +31,50 @@
     @endif
 
     <!-- Filters & Search -->
-    <div class="bg-white rounded-[20px] border border-[#EEF2F6] p-4 shadow-[0_4px_16px_rgba(15,23,42,0.02)]">
+    <form method="GET" action="{{ route('admin.invoices.index') }}" class="bg-white rounded-[20px] border border-[#EEF2F6] p-4 shadow-[0_4px_16px_rgba(15,23,42,0.02)]">
         <div class="flex flex-col sm:flex-row gap-3">
             @if($usahas->count() > 1)
-            <select id="usahaFilter" onchange="filterByUsaha()" class="appearance-none bg-[#F8FAFC] border border-[#EEF2F6] text-[#0F172A] rounded-xl px-4 py-2.5 text-[13px] font-medium focus:outline-none focus:border-[#C7D2FE] focus:ring-2 focus:ring-[#E0E7FF] focus:bg-white transition-all cursor-pointer min-w-[180px]">
+            <select name="usaha_id" id="usahaFilter" onchange="this.form.submit()" class="appearance-none bg-[#F8FAFC] border border-[#EEF2F6] text-[#0F172A] rounded-xl px-4 py-2.5 text-[13px] font-medium focus:outline-none focus:border-[#C7D2FE] focus:ring-2 focus:ring-[#E0E7FF] focus:bg-white transition-all cursor-pointer min-w-[180px]">
                 @foreach($usahas as $usahaItem)
                     <option value="{{ $usahaItem->id }}" {{ $currentUsaha && $currentUsaha->id == $usahaItem->id ? 'selected' : '' }}>{{ $usahaItem->nama }}</option>
                 @endforeach
             </select>
+            @elseif($currentUsaha)
+                <input type="hidden" name="usaha_id" value="{{ $currentUsaha->id }}">
             @endif
 
-            <select id="statusFilter" class="appearance-none bg-[#F8FAFC] border border-[#EEF2F6] text-[#0F172A] rounded-xl px-4 py-2.5 text-[13px] font-medium focus:outline-none focus:border-[#C7D2FE] focus:ring-2 focus:ring-[#E0E7FF] focus:bg-white transition-all cursor-pointer min-w-[140px]">
-                <option value="">Semua Status</option>
-                <option value="pending">Pending</option>
-                <option value="paid">Paid</option>
-                <option value="cancelled">Cancelled</option>
-                <option value="overdue">Overdue</option>
+            <select name="tipe" onchange="this.form.submit()" class="appearance-none bg-[#F8FAFC] border border-[#EEF2F6] text-[#0F172A] rounded-xl px-4 py-2.5 text-[13px] font-medium focus:outline-none focus:border-[#C7D2FE] focus:ring-2 focus:ring-[#E0E7FF] focus:bg-white transition-all cursor-pointer min-w-[160px]">
+                <option value="">Semua Tipe</option>
+                <option value="hexa" {{ request('tipe') === 'hexa' ? 'selected' : '' }}>Invoice Hexa</option>
+                <option value="jatidiri_1" {{ request('tipe') === 'jatidiri_1' ? 'selected' : '' }}>Jatidiri - Tipe 1</option>
+                <option value="jatidiri_2" {{ request('tipe') === 'jatidiri_2' ? 'selected' : '' }}>Jatidiri - Tipe 2</option>
             </select>
-            
+
+            <select name="status" onchange="this.form.submit()" class="appearance-none bg-[#F8FAFC] border border-[#EEF2F6] text-[#0F172A] rounded-xl px-4 py-2.5 text-[13px] font-medium focus:outline-none focus:border-[#C7D2FE] focus:ring-2 focus:ring-[#E0E7FF] focus:bg-white transition-all cursor-pointer min-w-[140px]">
+                <option value="">Semua Status</option>
+                <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending</option>
+                <option value="unpaid" {{ request('status') === 'unpaid' ? 'selected' : '' }}>Unpaid</option>
+                <option value="paid" {{ request('status') === 'paid' ? 'selected' : '' }}>Paid</option>
+                <option value="cancelled" {{ request('status') === 'cancelled' ? 'selected' : '' }}>Cancelled</option>
+                <option value="overdue" {{ request('status') === 'overdue' ? 'selected' : '' }}>Overdue</option>
+            </select>
+
             <div class="flex-1 relative">
                 <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#64748B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
-                <input type="text" id="searchInput" placeholder="Cari nomor invoice..." class="w-full bg-[#F8FAFC] border border-[#EEF2F6] text-[#0F172A] rounded-xl pl-11 pr-4 py-2.5 placeholder-[#94A3B8] text-[13px] font-medium focus:outline-none focus:border-[#C7D2FE] focus:ring-2 focus:ring-[#E0E7FF] focus:bg-white transition-all">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nomor invoice atau klien..." class="w-full bg-[#F8FAFC] border border-[#EEF2F6] text-[#0F172A] rounded-xl pl-11 pr-4 py-2.5 placeholder-[#94A3B8] text-[13px] font-medium focus:outline-none focus:border-[#C7D2FE] focus:ring-2 focus:ring-[#E0E7FF] focus:bg-white transition-all">
             </div>
 
-            <button onclick="resetFilters()" class="px-5 py-2.5 bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] rounded-xl text-[13px] font-semibold transition-colors duration-200 border border-[#EEF2F6] flex items-center justify-center whitespace-nowrap">
-                Reset
+            <button type="submit" class="px-5 py-2.5 bg-[#3B41E3] hover:bg-[#343AC7] text-white rounded-xl text-[13px] font-semibold transition-colors">
+                Cari
             </button>
+
+            <a href="{{ route('admin.invoices.index', ['usaha_id' => $currentUsaha?->id]) }}" class="px-5 py-2.5 bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] rounded-xl text-[13px] font-semibold transition-colors border border-[#EEF2F6] flex items-center justify-center whitespace-nowrap">
+                Reset
+            </a>
         </div>
-    </div>
+    </form>
 
     @if($invoices->count() > 0)
     <div class="bg-white rounded-[20px] border border-[#EEF2F6] shadow-[0_4px_16px_rgba(15,23,42,0.02)] overflow-hidden">
@@ -70,6 +84,7 @@
                     <tr class="bg-[#F8FAFC] border-b border-[#EEF2F6]">
                         <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider">No</th>
                         <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider">Nomor Invoice</th>
+                        <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider">Tipe</th>
                         <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider">Pelanggan/Supplier</th>
                         <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider text-right">Total</th>
                         <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider">Status</th>
@@ -78,34 +93,34 @@
                 </thead>
                 <tbody class="divide-y divide-[#EEF2F6]">
                     @foreach($invoices as $key => $invoice)
-                    <tr class="invoice-row hover:bg-[#F8FAFC] transition-colors" data-status="{{ $invoice->status_invoice }}">
+                    <tr class="invoice-row hover:bg-[#F8FAFC] transition-colors">
                         <td class="px-6 py-4 text-[13px] text-[#64748B]">{{ $invoices->firstItem() + $key }}</td>
-                        <td class="px-6 py-4 text-[13px] font-bold text-[#0F172A] invoice-no">{{ $invoice->nomor_invoice }}</td>
+                        <td class="px-6 py-4 text-[13px] font-bold text-[#0F172A]">{{ $invoice->nomor_invoice }}</td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex px-2.5 py-1 text-[11px] font-bold rounded-lg bg-[#EEF2FF] text-[#3B41E3] border border-[#C7D2FE]">
+                                {{ $invoice->tipe_label }}
+                            </span>
+                        </td>
                         <td class="px-6 py-4 text-[13px] text-[#0F172A]">
                             @if($invoice->transaksi)
                                 @if($invoice->transaksi->pelanggan)
                                     <span class="inline-flex px-2 py-0.5 text-[11px] font-bold rounded bg-[#EFF6FF] text-[#3B82F6] uppercase tracking-wide mr-2">Pelanggan</span>
-                                    {{ $invoice->transaksi->pelanggan->nama }}
                                 @elseif($invoice->transaksi->supplier)
                                     <span class="inline-flex px-2 py-0.5 text-[11px] font-bold rounded bg-[#FFFBEB] text-[#D97706] uppercase tracking-wide mr-2">Supplier</span>
-                                    {{ $invoice->transaksi->supplier->nama }}
-                                @else
-                                    <span class="text-[#94A3B8]">-</span>
                                 @endif
                             @else
                                 <span class="inline-flex px-2 py-0.5 text-[11px] font-bold rounded bg-[#F1F5F9] text-[#475569] uppercase tracking-wide mr-2">Client</span>
-                                {{ $invoice->to_client_name }}
                             @endif
+                            {{ $invoice->client_display_name }}
                         </td>
                         <td class="px-6 py-4 text-[13px] font-bold text-[#0F172A] text-right">
-                            @if($invoice->transaksi)
-                                Rp {{ number_format($invoice->transaksi->jumlah + ($invoice->jumlah_pajak ?? 0), 0, ',', '.') }}
-                            @else
-                                Rp {{ number_format($invoice->total + ($invoice->jumlah_pajak ?? 0), 0, ',', '.') }}
-                            @endif
+                            Rp {{ number_format($invoice->grand_total, 0, ',', '.') }}
                         </td>
                         <td class="px-6 py-4">
                             @switch($invoice->status_invoice)
+                                @case('unpaid')
+                                    <span class="inline-flex px-2.5 py-1 text-[11px] font-bold rounded-lg uppercase tracking-wide bg-[#FFF7ED] text-[#EA580C]">Unpaid</span>
+                                    @break
                                 @case('pending')
                                     <span class="inline-flex px-2.5 py-1 text-[11px] font-bold rounded-lg uppercase tracking-wide bg-[#FFFBEB] text-[#D97706]">Pending</span>
                                     @break
@@ -124,6 +139,9 @@
                             <div class="flex items-center justify-center gap-2">
                                 <a href="{{ route('admin.invoices.show', $invoice->id) }}" class="px-3 py-1.5 bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#2563EB] font-semibold rounded-lg transition-colors text-[12px] border border-[#BFDBFE]">
                                     Detail
+                                </a>
+                                <a href="{{ route('admin.invoices.export', $invoice->id) }}" target="_blank" class="px-3 py-1.5 bg-[#EEF2FF] hover:bg-[#E0E7FF] text-[#3B41E3] font-semibold rounded-lg transition-colors text-[12px] border border-[#C7D2FE]">
+                                    PDF
                                 </a>
                                 <a href="{{ route('admin.invoices.edit', $invoice->id) }}" class="px-3 py-1.5 bg-[#FFFBEB] hover:bg-[#FEF3C7] text-[#D97706] font-semibold rounded-lg transition-colors text-[12px] border border-[#FDE68A]">
                                     Edit
@@ -165,36 +183,4 @@
     </div>
     @endif
 </div>
-
-<script>
-function filterByUsaha() {
-    const usahaId = document.getElementById('usahaFilter').value;
-    window.location.href = '{{ route("admin.invoices.index") }}?usaha_id=' + usahaId;
-}
-
-function resetFilters() {
-    document.getElementById('searchInput').value = '';
-    document.getElementById('statusFilter').value = '';
-    filterRows();
-}
-
-function filterRows() {
-    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-    const statusTerm = document.getElementById('statusFilter').value;
-    const rows = document.querySelectorAll('.invoice-row');
-
-    rows.forEach(row => {
-        const invoiceNo = row.querySelector('.invoice-no').textContent.toLowerCase();
-        const status = row.getAttribute('data-status');
-
-        const matchSearch = invoiceNo.includes(searchTerm);
-        const matchStatus = statusTerm === '' || status === statusTerm;
-
-        row.style.display = matchSearch && matchStatus ? '' : 'none';
-    });
-}
-
-document.getElementById('searchInput').addEventListener('keyup', filterRows);
-document.getElementById('statusFilter').addEventListener('change', filterRows);
-</script>
 @endsection

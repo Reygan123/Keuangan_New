@@ -12,11 +12,18 @@ class InvoiceItem extends Model
     protected $table = 'invoice_items';
 
     protected $fillable = [
-        'invoice_id', 'description', 'qty', 'harga', 'total'
+        'invoice_id',
+        'description',
+        'tanggal_item',
+        'qty',
+        'satuan',
+        'harga',
+        'total',
     ];
 
     protected $casts = [
-        'qty' => 'integer',
+        'tanggal_item' => 'date',
+        'qty' => 'float',
         'harga' => 'decimal:2',
         'total' => 'decimal:2',
     ];
@@ -26,13 +33,24 @@ class InvoiceItem extends Model
         return $this->belongsTo(Invoice::class);
     }
 
+    /**
+     * Format qty tanpa trailing zero yang tidak perlu (mis. 1.00 -> 1, 1.50 -> 1.5)
+     * plus satuan jika tersedia (mis. "1.5 Sesi").
+     */
+    public function getFormattedQtyAttribute(): string
+    {
+        $qtyStr = rtrim(rtrim(number_format((float) $this->qty, 2, '.', ''), '0'), '.');
+
+        return $this->satuan ? "{$qtyStr} {$this->satuan}" : $qtyStr;
+    }
+
     // Auto calculate total sebelum save
     protected static function boot()
     {
         parent::boot();
 
         static::saving(function ($model) {
-            $model->total = $model->qty * $model->harga;
+            $model->total = (float) $model->qty * (float) $model->harga;
         });
     }
 }

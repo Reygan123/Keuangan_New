@@ -158,15 +158,25 @@ class TransaksiPenjualanService
 
             // === DOKUMEN: Invoice atau Receipt, sekarang ikut cerminkan pajak ===
             if ($isCreditSale) {
+                $usaha = \App\Models\Usaha::find($transaksi->usaha_id);
+                $tipeInvoice = \App\Models\Invoice::defaultTypeForUsaha($usaha);
+                $defaults = \App\Models\Invoice::defaultsForType($tipeInvoice, $usaha);
                 $nomor = 'INV-' . Carbon::now()->format('Y') . '-' . str_pad((string) rand(1000, 9999), 4, '0', STR_PAD_LEFT);
                 DB::table('invoices')->insert([
                     'transaksi_id' => $transaksi->id,
+                    'usaha_id' => $transaksi->usaha_id,
+                    'tipe_invoice' => $tipeInvoice,
+                    'dari_nama' => $defaults['dari_nama'],
+                    'dari_alamat' => $defaults['dari_alamat'],
+                    'nama_bank' => $defaults['nama_bank'],
+                    'nomor_rekening' => $defaults['nomor_rekening'],
+                    'atas_nama_rekening' => $defaults['atas_nama_rekening'],
                     'nomor_invoice' => $nomor,
+                    'tanggal_invoice' => Carbon::parse($transaksi->tanggal)->format('Y-m-d'),
                     'tanggal_jatuh_tempo' => Carbon::parse($transaksi->tanggal)->addDays(30)->format('Y-m-d'),
                     'jumlah_pajak' => $totalPajak,
                     'terms_pembayaran' => '30 hari',
                     'status_invoice' => 'unpaid',
-                    'usaha_id' => $transaksi->usaha_id,
                     'created_at' => now(),
                     'updated_at' => now()
                 ]);

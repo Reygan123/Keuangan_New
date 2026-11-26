@@ -6,7 +6,7 @@
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
             <h1 class="text-[24px] font-bold text-[#0F172A] leading-tight">Daftar Kuitansi</h1>
-            <p class="text-[14px] text-[#64748B] mt-1">Kelola data kuitansi</p>
+            <p class="text-[14px] text-[#64748B] mt-1">Kelola data kuitansi (Hexa &amp; Jatidiri)</p>
         </div>
         <a href="{{ route('admin.kuitansi.create', ['usaha_id' => $currentUsaha?->id]) }}" class="w-full md:w-auto bg-[#3B41E3] hover:bg-[#343AC7] text-white font-semibold px-4 py-2.5 rounded-xl transition-colors duration-200 shadow-sm flex items-center justify-center gap-2 text-[13px]">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -24,28 +24,40 @@
     @endif
 
     <!-- Filters & Search -->
-    <div class="bg-white rounded-[20px] border border-[#EEF2F6] p-4 shadow-[0_4px_16px_rgba(15,23,42,0.02)]">
+    <form method="GET" action="{{ route('admin.kuitansi.index') }}" class="bg-white rounded-[20px] border border-[#EEF2F6] p-4 shadow-[0_4px_16px_rgba(15,23,42,0.02)]">
         <div class="flex flex-col sm:flex-row gap-3">
             @if($usahas->count() > 1)
-            <select id="usahaFilter" onchange="filterByUsaha()" class="appearance-none bg-[#F8FAFC] border border-[#EEF2F6] text-[#0F172A] rounded-xl px-4 py-2.5 text-[13px] font-medium focus:outline-none focus:border-[#C7D2FE] focus:ring-2 focus:ring-[#E0E7FF] focus:bg-white transition-all cursor-pointer min-w-[180px]">
+            <select name="usaha_id" onchange="this.form.submit()" class="appearance-none bg-[#F8FAFC] border border-[#EEF2F6] text-[#0F172A] rounded-xl px-4 py-2.5 text-[13px] font-medium focus:outline-none focus:border-[#C7D2FE] focus:ring-2 focus:ring-[#E0E7FF] focus:bg-white transition-all cursor-pointer min-w-[180px]">
                 @foreach($usahas as $usahaItem)
                     <option value="{{ $usahaItem->id }}" {{ $currentUsaha && $currentUsaha->id == $usahaItem->id ? 'selected' : '' }}>{{ $usahaItem->nama }}</option>
                 @endforeach
             </select>
+            @elseif($currentUsaha)
+                <input type="hidden" name="usaha_id" value="{{ $currentUsaha->id }}">
             @endif
-            
+
+            <select name="tipe" onchange="this.form.submit()" class="appearance-none bg-[#F8FAFC] border border-[#EEF2F6] text-[#0F172A] rounded-xl px-4 py-2.5 text-[13px] font-medium focus:outline-none focus:border-[#C7D2FE] focus:ring-2 focus:ring-[#E0E7FF] focus:bg-white transition-all cursor-pointer min-w-[160px]">
+                <option value="">Semua Jenis</option>
+                <option value="hexa" {{ request('tipe') === 'hexa' ? 'selected' : '' }}>Kwitansi Hexa</option>
+                <option value="jatidiri" {{ request('tipe') === 'jatidiri' ? 'selected' : '' }}>Kwitansi Jatidiri</option>
+            </select>
+
             <div class="flex-1 relative">
                 <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#64748B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
-                <input type="text" id="searchInput" placeholder="Cari nomor kuitansi..." class="w-full bg-[#F8FAFC] border border-[#EEF2F6] text-[#0F172A] rounded-xl pl-11 pr-4 py-2.5 placeholder-[#94A3B8] text-[13px] font-medium focus:outline-none focus:border-[#C7D2FE] focus:ring-2 focus:ring-[#E0E7FF] focus:bg-white transition-all">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nomor, pembayar, atau keterangan..." class="w-full bg-[#F8FAFC] border border-[#EEF2F6] text-[#0F172A] rounded-xl pl-11 pr-4 py-2.5 placeholder-[#94A3B8] text-[13px] font-medium focus:outline-none focus:border-[#C7D2FE] focus:ring-2 focus:ring-[#E0E7FF] focus:bg-white transition-all">
             </div>
 
-            <button onclick="resetFilters()" class="px-5 py-2.5 bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] rounded-xl text-[13px] font-semibold transition-colors duration-200 border border-[#EEF2F6] flex items-center justify-center whitespace-nowrap">
-                Reset
+            <button type="submit" class="px-5 py-2.5 bg-[#3B41E3] hover:bg-[#343AC7] text-white rounded-xl text-[13px] font-semibold transition-colors">
+                Cari
             </button>
+
+            <a href="{{ route('admin.kuitansi.index', ['usaha_id' => $currentUsaha?->id]) }}" class="px-5 py-2.5 bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] rounded-xl text-[13px] font-semibold transition-colors duration-200 border border-[#EEF2F6] flex items-center justify-center whitespace-nowrap">
+                Reset
+            </a>
         </div>
-    </div>
+    </form>
 
     @if($kuitansis->count() > 0)
     <div class="bg-white rounded-[20px] border border-[#EEF2F6] shadow-[0_4px_16px_rgba(15,23,42,0.02)] overflow-hidden">
@@ -53,30 +65,38 @@
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-[#F8FAFC] border-b border-[#EEF2F6]">
-                        <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider">Nomor Kuitansi</th>
-                        <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider">Tanggal Pembayaran</th>
-                        <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider">Metode</th>
+                        <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider">Nomor</th>
+                        <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider">Jenis</th>
+                        <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider">Tanggal</th>
+                        <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider">Telah Terima Dari</th>
                         <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider text-right">Jumlah</th>
-                        <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider">Transaksi</th>
                         <th class="px-6 py-4 text-[12px] font-bold text-[#64748B] uppercase tracking-wider text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-[#EEF2F6]">
                     @foreach($kuitansis as $kuitansi)
-                    <tr class="hover:bg-[#F8FAFC] transition-colors kuitansi-row">
-                        <td class="px-6 py-4 text-[13px] font-bold text-[#0F172A] kuitansi-no">{{ $kuitansi->nomor_kuitansi }}</td>
-                        <td class="px-6 py-4 text-[13px] text-[#64748B]">{{ \Carbon\Carbon::parse($kuitansi->tanggal_pembayaran)->format('d/m/Y') }}</td>
-                        <td class="px-6 py-4 text-[13px] text-[#64748B]">
-                            <span class="inline-flex px-2 py-0.5 text-[11px] font-bold rounded bg-[#F1F5F9] text-[#475569] uppercase tracking-wide">
-                                {{ $kuitansi->metode_pembayaran }}
+                    <tr class="hover:bg-[#F8FAFC] transition-colors">
+                        <td class="px-6 py-4 text-[13px] font-bold text-[#0F172A]">{{ $kuitansi->nomor_kuitansi }}</td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex px-2.5 py-1 text-[11px] font-bold rounded-lg bg-[#EEF2FF] text-[#3B41E3] border border-[#C7D2FE]">
+                                {{ $kuitansi->tipe_label }}
                             </span>
                         </td>
-                        <td class="px-6 py-4 text-[13px] font-bold text-[#0F172A] text-right">Rp {{ number_format($kuitansi->jumlah_dibayar, 0, ',', '.') }}</td>
-                        <td class="px-6 py-4 text-[13px] text-[#64748B]">{{ Str::limit($kuitansi->transaksi->keterangan ?? '-', 30) }}</td>
+                        <td class="px-6 py-4 text-[13px] text-[#64748B]">
+                            {{ $kuitansi->tanggal_pembayaran ? \Carbon\Carbon::parse($kuitansi->tanggal_pembayaran)->format('d/m/Y') : '-' }}
+                        </td>
+                        <td class="px-6 py-4 text-[13px] text-[#0F172A]">
+                            {{ $kuitansi->payer_display_name }}
+                            <div class="text-[11px] text-[#64748B] truncate max-w-[240px]">{{ $kuitansi->payment_purpose }}</div>
+                        </td>
+                        <td class="px-6 py-4 text-[13px] font-bold text-[#0F172A] text-right">Rp {{ number_format((float) $kuitansi->jumlah_dibayar, 0, ',', '.') }}</td>
                         <td class="px-6 py-4">
                             <div class="flex items-center justify-center gap-2">
                                 <a href="{{ route('admin.kuitansi.show', $kuitansi->id) }}" class="px-3 py-1.5 bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#2563EB] font-semibold rounded-lg transition-colors text-[12px] border border-[#BFDBFE]">
                                     Detail
+                                </a>
+                                <a href="{{ route('admin.kuitansi.export', $kuitansi->id) }}" target="_blank" class="px-3 py-1.5 bg-[#EEF2FF] hover:bg-[#E0E7FF] text-[#3B41E3] font-semibold rounded-lg transition-colors text-[12px] border border-[#C7D2FE]">
+                                    PDF
                                 </a>
                                 <a href="{{ route('admin.kuitansi.edit', $kuitansi->id) }}" class="px-3 py-1.5 bg-[#FFFBEB] hover:bg-[#FEF3C7] text-[#D97706] font-semibold rounded-lg transition-colors text-[12px] border border-[#FDE68A]">
                                     Edit
@@ -95,6 +115,12 @@
                 </tbody>
             </table>
         </div>
+
+        @if($kuitansis->hasPages())
+        <div class="px-6 py-4 border-t border-[#EEF2F6] bg-[#F8FAFC]">
+            {{ $kuitansis->links() }}
+        </div>
+        @endif
     </div>
     @else
     <div class="bg-white rounded-[20px] border border-[#EEF2F6] p-12 text-center shadow-[0_4px_16px_rgba(15,23,42,0.02)]">
@@ -112,29 +138,4 @@
     </div>
     @endif
 </div>
-
-<script>
-function filterByUsaha() {
-    const usahaId = document.getElementById('usahaFilter').value;
-    window.location.href = '{{ route("admin.kuitansi.index") }}?usaha_id=' + usahaId;
-}
-
-function filterRows() {
-    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-    const rows = document.querySelectorAll('.kuitansi-row');
-
-    rows.forEach(row => {
-        const nomorKuitansi = row.querySelector('.kuitansi-no').textContent.toLowerCase();
-        const match = nomorKuitansi.includes(searchTerm);
-        row.style.display = match ? '' : 'none';
-    });
-}
-
-function resetFilters() {
-    document.getElementById('searchInput').value = '';
-    filterRows();
-}
-
-document.getElementById('searchInput').addEventListener('keyup', filterRows);
-</script>
 @endsection

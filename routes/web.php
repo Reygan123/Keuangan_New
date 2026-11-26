@@ -17,7 +17,9 @@ use App\Http\Controllers\Admin\LabelTransaksiController;
 use App\Http\Controllers\Admin\MutasiRekeningController;
 use App\Http\Controllers\Admin\NotaController;
 use App\Http\Controllers\Admin\PajakController;
+use App\Http\Controllers\Admin\FakturController;
 use App\Http\Controllers\Admin\PDFController;
+use App\Http\Controllers\Admin\PenawaranController;
 use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\Admin\PembayaranDimukaController;
 use App\Http\Controllers\Admin\PenyusutanController;
@@ -136,10 +138,19 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::get('/dokumen', [DokumenController::class, 'index'])->name('dokumen.index');
 
+    Route::get('invoices/generate-nomor', [InvoiceController::class, 'generateNomor'])->name('invoices.generate-nomor');
     Route::resource('invoices', InvoiceController::class);
     Route::resource('nota', NotaController::class);
     Route::resource('receipts', ReceiptController::class);
+    Route::get('kuitansi/generate-nomor', [KuitansiController::class, 'generateNomor'])->name('kuitansi.generate-nomor');
     Route::resource('kuitansi', KuitansiController::class);
+    Route::get('faktur/generate-nomor', [FakturController::class, 'generateNomor'])->name('faktur.generate-nomor');
+    Route::resource('faktur', FakturController::class);
+    Route::get('penawaran/generate-nomor', [PenawaranController::class, 'generateNomor'])->name('penawaran.generate-nomor');
+    Route::post('penawaran/ai-generate', [PenawaranController::class, 'aiGenerate'])->name('penawaran.ai-generate');
+    Route::post('penawaran/ai-restyle', [PenawaranController::class, 'aiRestyle'])->name('penawaran.ai-restyle');
+    Route::get('penawaran/{penawaran}/export-word', [PenawaranController::class, 'exportWord'])->name('penawaran.export-word');
+    Route::resource('penawaran', PenawaranController::class);
 
     Route::resource('penyusutan', PenyusutanController::class);
     Route::post('/penyusutan/proses', [PenyusutanController::class, 'prosesPenyusutan'])->name('penyusutan.proses');
@@ -173,6 +184,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::get('invoices/{invoice}/export', [PDFController::class, 'exportInvoice'])->name('invoices.export');
     Route::get('kuitansi/{kuitansi}/export', [PDFController::class, 'exportKuitansi'])->name('kuitansi.export');
+    Route::get('faktur/{faktur}/export', [PDFController::class, 'exportFaktur'])->name('faktur.export');
+    Route::get('penawaran/{penawaran}/export', [PDFController::class, 'exportPenawaran'])->name('penawaran.export');
 
     Route::resource('surat-penyerahan', SuratPenyerahanController::class);
     Route::get('surat-penyerahan/generate/nomor-surat', [SuratPenyerahanController::class, 'generateNomorSurat'])
