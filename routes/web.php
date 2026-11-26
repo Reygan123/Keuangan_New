@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AturanPajakController;
 use App\Http\Controllers\Admin\BeritaAcaraController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DokumenController;
+use App\Http\Controllers\Admin\FakturController;
 use App\Http\Controllers\Admin\InvoiceController;
 use App\Http\Controllers\Admin\JenisSuratController;
 use App\Http\Controllers\Admin\JurnalUmumController;
@@ -16,15 +17,16 @@ use App\Http\Controllers\Admin\KuitansiController;
 use App\Http\Controllers\Admin\LabelTransaksiController;
 use App\Http\Controllers\Admin\MutasiRekeningController;
 use App\Http\Controllers\Admin\NotaController;
-use App\Http\Controllers\Admin\PajakController;
-use App\Http\Controllers\Admin\FakturController;
 use App\Http\Controllers\Admin\PDFController;
-use App\Http\Controllers\Admin\PenawaranController;
+use App\Http\Controllers\Admin\PajakController;
 use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\Admin\PembayaranDimukaController;
+use App\Http\Controllers\Admin\PenawaranController;
 use App\Http\Controllers\Admin\PenyusutanController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\QuickExpenseController;
 use App\Http\Controllers\Admin\ReceiptController;
+use App\Http\Controllers\Admin\SekretarisDashboardController;
 use App\Http\Controllers\Admin\SlipGajiController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\Admin\SuratController;
@@ -34,10 +36,11 @@ use App\Http\Controllers\Admin\SuratPernyataanController;
 use App\Http\Controllers\Admin\TransaksiKasBankController;
 use App\Http\Controllers\Admin\TransaksiPembelianController;
 use App\Http\Controllers\Admin\TransaksiPenjualanController;
-use App\Http\Controllers\Admin\UsahaController;
 use App\Http\Controllers\Admin\TransaksiProduksiController;
-use App\Http\Controllers\Admin\QuickExpenseController;
+use App\Http\Controllers\Admin\UsahaController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -49,6 +52,14 @@ Route::get('quick-expense/mobile/{token}', [QuickExpenseController::class, 'mobi
 Route::post('quick-expense/mobile/{token}', [QuickExpenseController::class, 'mobileUpload'])->name('quick-expense.mobile.upload');
 
 Route::get('/dashboard', function () {
+    $user = Auth::user();
+    if ($user && $user->isAdmin()) {
+        return redirect()->route('admin.dashboard');
+    }
+    if ($user && $user->isSekretaris()) {
+        return redirect()->route('admin.sekretaris.dashboard');
+    }
+
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -58,8 +69,11 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+// ======================== ROUTE KHUSUS ADMIN PENUH ========================
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::resource('users', UserController::class)->except(['show']);
 
     Route::resource('usahas', UsahaController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::get('usahas/{usaha}/edit', [UsahaController::class, 'edit'])->name('admin.usahas.edit');
@@ -113,7 +127,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('laporan/buku-kas', [AkunController::class, 'bukuKas'])->name('laporan.buku_kas');
     Route::get('laporan/buku-besar', [AkunController::class, 'bukuBesar'])->name('laporan.buku_besar');
     Route::get('laporan/grafik-transaksi', [AkunController::class, 'grafikTransaksi'])->name('laporan.grafik_transaksi');
-    // Route::get('laporan/jurnal-umum', [JurnalUmumController::class, 'index'])->name('laporan.jurnal_umum');
 
     Route::get('laporan/jurnal-umum', [JurnalUmumController::class, 'index'])->name('laporan.jurnal_umum');
     Route::put('jurnal-umum/{id}/adjust', [JurnalUmumController::class, 'updateToAdjustment'])->name('jurnal-umum.adjust');
@@ -136,6 +149,25 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('laporan/pajak/setor-massal', [PajakController::class, 'setorMassal'])->name('laporan.pajak.setor-massal');
     Route::get('laporan/pajak/export', [PajakController::class, 'export'])->name('laporan.pajak.export');
 
+    Route::resource('penyusutan', PenyusutanController::class);
+    Route::post('/penyusutan/proses', [PenyusutanController::class, 'prosesPenyusutan'])->name('penyusutan.proses');
+    Route::get('/penyusutan/{id}/riwayat', [PenyusutanController::class, 'riwayat'])->name('penyusutan.riwayat');
+
+    Route::resource('pembayaran-dimuka', PembayaranDimukaController::class);
+    Route::post('/pembayaran-dimuka/proses', [PembayaranDimukaController::class, 'prosesAmortisasi'])->name('pembayaran-dimuka.proses');
+    Route::get('/pembayaran-dimuka/{id}/riwayat', [PembayaranDimukaController::class, 'riwayat'])->name('pembayaran-dimuka.riwayat');
+
+    Route::resource('karyawan', KaryawanController::class)->only(['index', 'store', 'update', 'destroy']);
+
+    Route::resource('slip-gaji', SlipGajiController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+    Route::get('slip-gaji/{slipGaji}/preview-pdf', [SlipGajiController::class, 'previewPdf'])->name('slip-gaji.preview-pdf');
+    Route::get('slip-gaji/{slipGaji}/download-pdf', [SlipGajiController::class, 'downloadPdf'])->name('slip-gaji.download-pdf');
+});
+
+// ======================== ROUTE DOKUMEN & SURAT (ADMIN + SEKRETARIS) ========================
+Route::middleware(['auth', 'role:admin,sekretaris'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard-sekretaris', [SekretarisDashboardController::class, 'index'])->name('sekretaris.dashboard');
+
     Route::get('/dokumen', [DokumenController::class, 'index'])->name('dokumen.index');
 
     Route::get('invoices/generate-nomor', [InvoiceController::class, 'generateNomor'])->name('invoices.generate-nomor');
@@ -152,13 +184,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('penawaran/{penawaran}/export-word', [PenawaranController::class, 'exportWord'])->name('penawaran.export-word');
     Route::resource('penawaran', PenawaranController::class);
 
-    Route::resource('penyusutan', PenyusutanController::class);
-    Route::post('/penyusutan/proses', [PenyusutanController::class, 'prosesPenyusutan'])->name('penyusutan.proses');
-    Route::get('/penyusutan/{id}/riwayat', [PenyusutanController::class, 'riwayat'])->name('penyusutan.riwayat');
-
-    Route::resource('pembayaran-dimuka', PembayaranDimukaController::class);
-    Route::post('/pembayaran-dimuka/proses', [PembayaranDimukaController::class, 'prosesAmortisasi'])->name('pembayaran-dimuka.proses');
-    Route::get('/pembayaran-dimuka/{id}/riwayat', [PembayaranDimukaController::class, 'riwayat'])->name('pembayaran-dimuka.riwayat');
+    Route::get('invoices/{invoice}/export', [PDFController::class, 'exportInvoice'])->name('invoices.export');
+    Route::get('kuitansi/{kuitansi}/export', [PDFController::class, 'exportKuitansi'])->name('kuitansi.export');
+    Route::get('faktur/{faktur}/export', [PDFController::class, 'exportFaktur'])->name('faktur.export');
+    Route::get('penawaran/{penawaran}/export', [PDFController::class, 'exportPenawaran'])->name('penawaran.export');
 
     Route::resource('surat-pernyataan', SuratPernyataanController::class);
     Route::get('surat-pernyataan/generate/nomor-surat', [SuratPernyataanController::class, 'generateNomorSurat'])
@@ -181,11 +210,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         ->name('surat-pemberitahuan.preview-pdf');
     Route::delete('surat-pemberitahuan/{suratPemberitahuan}/peserta/{pesertaMagang}', [SuratPemberitahuanController::class, 'destroyPeserta'])
         ->name('surat-pemberitahuan.peserta.destroy');
-
-    Route::get('invoices/{invoice}/export', [PDFController::class, 'exportInvoice'])->name('invoices.export');
-    Route::get('kuitansi/{kuitansi}/export', [PDFController::class, 'exportKuitansi'])->name('kuitansi.export');
-    Route::get('faktur/{faktur}/export', [PDFController::class, 'exportFaktur'])->name('faktur.export');
-    Route::get('penawaran/{penawaran}/export', [PDFController::class, 'exportPenawaran'])->name('penawaran.export');
 
     Route::resource('surat-penyerahan', SuratPenyerahanController::class);
     Route::get('surat-penyerahan/generate/nomor-surat', [SuratPenyerahanController::class, 'generateNomorSurat'])
@@ -222,14 +246,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         ->name('surat.import');
     Route::get('surat/export', [SuratController::class, 'export'])
         ->name('surat.export');
-    Route::get('surat/export-pdf', [SuratController::class, 'exportPdf']) // Tambah route PDF
+    Route::get('surat/export-pdf', [SuratController::class, 'exportPdf'])
         ->name('surat.export-pdf');
-
-    Route::resource('karyawan', KaryawanController::class)->only(['index', 'store', 'update', 'destroy']);
-
-    Route::resource('slip-gaji', SlipGajiController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
-    Route::get('slip-gaji/{slipGaji}/preview-pdf', [SlipGajiController::class, 'previewPdf'])->name('slip-gaji.preview-pdf');
-    Route::get('slip-gaji/{slipGaji}/download-pdf', [SlipGajiController::class, 'downloadPdf'])->name('slip-gaji.download-pdf');
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';

@@ -11,6 +11,16 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    public const ROLE_ADMIN = 'admin';
+    public const ROLE_SEKRETARIS = 'sekretaris';
+    public const ROLE_USER = 'user';
+
+    public const ROLE_LABELS = [
+        self::ROLE_ADMIN => 'Admin (Akses Penuh)',
+        self::ROLE_SEKRETARIS => 'Sekretaris (Dokumen & Surat)',
+        self::ROLE_USER => 'User Biasa',
+    ];
+
     protected $fillable = [
         'name',
         'email',
@@ -33,7 +43,17 @@ class User extends Authenticatable
 
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return $this->role === self::ROLE_ADMIN;
+    }
+
+    public function isSekretaris(): bool
+    {
+        return $this->role === self::ROLE_SEKRETARIS;
+    }
+
+    public function hasRole(string ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
     }
 
     public function usahas()

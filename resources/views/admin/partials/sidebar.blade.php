@@ -52,12 +52,20 @@
     </div>
 
     <!-- Scrollable Navigation (Apple-style system rhythm & grouping) -->
+    @php
+        $authUser = Auth::user();
+        $isAdmin = $authUser && $authUser->isAdmin();
+        $isSekretaris = $authUser && $authUser->isSekretaris();
+    @endphp
     <nav class="flex-1 overflow-y-auto scrollbar-hide py-3 px-2.5 space-y-4" id="sidebar-nav">
 
-        <!-- Top Pinned Item: Dashboard (Clean, no redundant header) -->
+        <!-- Top Pinned Item: Dashboard -->
         <div>
-            @php $isDashActive = request()->routeIs('admin.dashboard'); @endphp
-            <a href="{{ route('admin.dashboard') }}"
+            @php
+                $dashRoute = $isSekretaris ? 'admin.sekretaris.dashboard' : 'admin.dashboard';
+                $isDashActive = request()->routeIs($dashRoute);
+            @endphp
+            <a href="{{ route($dashRoute) }}"
                 class="group flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition-all duration-150 active:scale-[0.98] {{ $isDashActive ? 'bg-indigo-50 text-indigo-600 font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 font-medium' }}"
                 :class="(!sidebarExpanded && !sidebarHovered) ? 'justify-center px-0' : ''"
                 title="Dashboard">
@@ -73,6 +81,7 @@
         <div class="border-t border-slate-200/50 my-1 mx-1"
              :class="(!sidebarExpanded && !sidebarHovered) ? 'hidden' : 'block'"></div>
 
+        @if($isAdmin)
         <!-- 1. MASTER DATA -->
         <div>
             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 px-3 transition-opacity duration-200 select-none"
@@ -81,6 +90,7 @@
             <div class="space-y-0.5">
                 @php
                 $masterMenu = [
+                    ['route' => 'admin.users.index', 'pattern' => 'admin.users.*', 'label' => 'Pengguna & Role', 'icon' => 'M12 4.354a4 4 0 110 8.646 4 4 0 010-8.646M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197'],
                     ['route' => 'admin.usahas.index', 'pattern' => 'admin.usahas.*', 'label' => 'Usaha', 'icon' => 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4'],
                     ['route' => 'admin.pelanggans.index', 'pattern' => 'admin.pelanggans.*', 'label' => 'Pelanggan', 'icon' => 'M12 4.354a4 4 0 110 8.646 4 4 0 010-8.646M3 20.394c0-2.084.934-3.943 2.418-5.247.5-.424 1.099-.804 1.777-1.004a6 6 0 0111.618 0c.678.2 1.277.58 1.777 1.004C20.066 16.45 21 18.31 21 20.394'],
                     ['route' => 'admin.suppliers.index', 'pattern' => 'admin.suppliers.*', 'label' => 'Suppliers', 'icon' => 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'],
@@ -106,13 +116,15 @@
                 @endforeach
             </div>
         </div>
+        @endif
 
-        <!-- 2. KONFIGURASI -->
+        <!-- 2. KONFIGURASI (Admin) & DOKUMEN/SURAT (Admin + Sekretaris) -->
         <div>
             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 px-3 transition-opacity duration-200 select-none"
-                :class="(!sidebarExpanded && !sidebarHovered) ? 'opacity-0 hidden' : 'opacity-100'">Konfigurasi</p>
+                :class="(!sidebarExpanded && !sidebarHovered) ? 'opacity-0 hidden' : 'opacity-100'">{{ $isAdmin ? 'Konfigurasi & Dokumen' : 'Dokumen & Surat' }}</p>
 
             <div class="space-y-0.5">
+                @if($isAdmin)
                 @php
                 $configMenu = [
                     ['route' => 'admin.akuns.coa', 'pattern' => 'admin.akuns.coa', 'label' => 'Daftar Akun', 'icon' => 'M4 6h16M4 10h16M4 14h16M4 18h16'],
@@ -135,12 +147,13 @@
                         :class="(!sidebarExpanded && !sidebarHovered) ? 'opacity-0 hidden' : 'opacity-100'">{{ $menu['label'] }}</span>
                 </a>
                 @endforeach
+                @endif
 
                 <!-- Dropdown Dokumen (Apple-style clean disclosure) -->
                 @php
-                $isDokumenActive = request()->routeIs(['admin.invoices.*', 'admin.receipts.*', 'admin.kuitansi.*', 'admin.nota.*', 'admin.faktur.*', 'admin.penawaran.*']);
+                $isDokumenActive = request()->routeIs(['admin.dokumen.*', 'admin.invoices.*', 'admin.receipts.*', 'admin.kuitansi.*', 'admin.nota.*', 'admin.faktur.*', 'admin.penawaran.*']);
                 @endphp
-                <div x-data="{ open: {{ $isDokumenActive ? 'true' : 'false' }} }">
+                <div x-data="{ open: {{ ($isDokumenActive || $isSekretaris) ? 'true' : 'false' }} }">
                     <button @click="open = !open; if(window.innerWidth >= 1024) { sidebarExpanded = true; sidebarHovered = false; }"
                         type="button"
                         class="group w-full flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-all duration-150 active:scale-[0.98] {{ $isDokumenActive ? 'text-indigo-600 font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 font-medium' }}"
@@ -184,9 +197,9 @@
 
                 <!-- Dropdown Surat -->
                 @php
-                $isSuratActive = request()->routeIs(['admin.surat-penyerahan.*', 'admin.surat-pemberitahuan.*', 'admin.surat-pernyataan.*', 'admin.berita-acara.*']);
+                $isSuratActive = request()->routeIs(['admin.surat-penyerahan.*', 'admin.surat-pemberitahuan.*', 'admin.surat-pernyataan.*', 'admin.berita-acara.*', 'admin.surat.*', 'admin.jenis-surat.*']);
                 @endphp
-                <div x-data="{ open: {{ $isSuratActive ? 'true' : 'false' }} }">
+                <div x-data="{ open: {{ ($isSuratActive || $isSekretaris) ? 'true' : 'false' }} }">
                     <button @click="open = !open; if(window.innerWidth >= 1024) { sidebarExpanded = true; sidebarHovered = false; }"
                         type="button"
                         class="group w-full flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-all duration-150 active:scale-[0.98] {{ $isSuratActive ? 'text-indigo-600 font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70 font-medium' }}"
@@ -221,11 +234,16 @@
                             class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.surat-pernyataan.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Surat Pernyataan</a>
                         <a href="{{ route('admin.berita-acara.index') }}" 
                             class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.berita-acara.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Berita Acara</a>
+                        <a href="{{ route('admin.surat.index') }}" 
+                            class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.surat.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Arsip Surat</a>
+                        <a href="{{ route('admin.jenis-surat.index') }}" 
+                            class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.jenis-surat.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Jenis Surat</a>
                     </div>
                 </div>
             </div>
         </div>
 
+        @if($isAdmin)
         <!-- 3. TRANSAKSI -->
         <div>
             <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1 px-3 transition-opacity duration-200 select-none"
@@ -383,6 +401,7 @@
                 @endforeach
             </div>
         </div>
+        @endif
 
     </nav>
 
