@@ -10,6 +10,7 @@ use App\Models\Kuitansi;
 use App\Models\Nota;
 use App\Models\Receipt;
 use App\Models\Surat;
+use App\Models\SuratAudiensi;
 use App\Models\SuratPemberitahuan;
 use App\Models\SuratPenawaran;
 use App\Models\SuratPenyerahan;
@@ -41,6 +42,7 @@ class SekretarisDashboardController extends Controller
                 'notas' => 0,
             ];
             $statsSurat = [
+                'audiensi' => 0,
                 'penyerahan' => 0,
                 'pemberitahuan' => 0,
                 'pernyataan' => 0,
@@ -60,6 +62,7 @@ class SekretarisDashboardController extends Controller
             ];
 
             $statsSurat = [
+                'audiensi' => SuratAudiensi::where('usaha_id', $usahaId)->count(),
                 'penyerahan' => SuratPenyerahan::where('usaha_id', $usahaId)->count(),
                 'pemberitahuan' => SuratPemberitahuan::where('usaha_id', $usahaId)->count(),
                 'pernyataan' => SuratPernyataan::where('usaha_id', $usahaId)->count(),
@@ -113,6 +116,16 @@ class SekretarisDashboardController extends Controller
                 ->values();
 
             $recentSurats = collect()
+                ->merge(
+                    SuratAudiensi::where('usaha_id', $usahaId)->latest()->take(4)->get()->map(fn ($m) => [
+                        'jenis' => 'Audiensi',
+                        'nomor' => $m->nomor_surat,
+                        'keterangan' => trim($m->kepada_jabatan . ' — ' . $m->perihal),
+                        'status' => $m->layout_mode ?? 'standard',
+                        'created_at' => $m->created_at,
+                        'url' => route('admin.surat-audiensi.show', $m->id),
+                    ])
+                )
                 ->merge(
                     SuratPenyerahan::where('usaha_id', $usahaId)->latest()->take(4)->get()->map(fn ($m) => [
                         'jenis' => 'Penyerahan',

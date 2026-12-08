@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Faktur;
 use App\Models\Invoice;
 use App\Models\Kuitansi;
+use App\Models\SuratAudiensi;
 use App\Models\SuratPenawaran;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
@@ -178,6 +179,31 @@ class PDFController extends Controller
         $pdf->setOption('enable_remote', true);
 
         $filename = 'surat_penawaran_' . str_replace(['/', '\\'], '_', $penawaran->nomor_surat) . '.pdf';
+
+        return $pdf->stream($filename);
+    }
+
+    public function exportAudiensi(SuratAudiensi $suratAudiensi)
+    {
+        $currentUser = Auth::user();
+
+        if (!$currentUser->usahas()->where('usahas.id', $suratAudiensi->usaha_id)->exists()) {
+            abort(403, 'Unauthorized');
+        }
+
+        $suratAudiensi->load('usaha');
+
+        $pdf = Pdf::loadView('admin.surat-audiensi.pdf', [
+            'audiensi' => $suratAudiensi,
+            'isWebPreview' => false,
+        ]);
+
+        $pdf->setPaper('a4', 'portrait');
+        $pdf->setOption('dpi', 72);
+        $pdf->setOption('enable_html5_parser', true);
+        $pdf->setOption('enable_remote', true);
+
+        $filename = 'surat_audiensi_' . str_replace(['/', '\\'], '_', $suratAudiensi->nomor_surat) . '.pdf';
 
         return $pdf->stream($filename);
     }

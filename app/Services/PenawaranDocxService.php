@@ -970,8 +970,8 @@ class PenawaranDocxService
         $wRight = $totalW - $wLeft - $wGap;
         [$pillTbl] = $this->createStyledTable($dom, [$wLeft, $wGap, $wRight], $totalW);
         $pillTr = $this->wEl($dom, 'tr');
-        $tcP1 = $this->makeCell($dom, $wLeft, 'E0E4FF', [], [90, 180, 90, 180], 'center');
-        $tcP1->appendChild($this->buildBodyParagraph($dom, '• Dokumen Penawaran Kerja Sama', 15, '3D3BF3', 0, true, false));
+        $tcP1 = $this->makeCell($dom, $wLeft, 'E6EFF7', [], [90, 180, 90, 180], 'center');
+        $tcP1->appendChild($this->buildBodyParagraph($dom, '• Dokumen Penawaran Kerja Sama', 15, '4F4FF0', 0, true, false));
         $tcGap = $this->makeCell($dom, $wGap, '', [], [0, 0, 0, 0]);
         $tcGap->appendChild($this->buildBodyParagraph($dom, '', 10, '111827', 0, false, false));
         $tcP2 = $this->makeCell($dom, $wRight, 'FCE8E8', [], [90, 180, 90, 180], 'center');
@@ -988,7 +988,7 @@ class PenawaranDocxService
         // Hero Indigo Banner
         [$heroTbl] = $this->createStyledTable($dom, [$totalW], $totalW);
         $heroTr = $this->wEl($dom, 'tr');
-        $heroTc = $this->makeCell($dom, $totalW, '2522B5', [], [460, 400, 420, 400], 'top');
+        $heroTc = $this->makeCell($dom, $totalW, '4F4FF0', [], [460, 400, 420, 400], 'top');
         $heroTc->appendChild($this->buildBodyParagraph($dom, 'PENAWARAN • ' . $tahun, 14, 'C7D2FE', 140, true, false));
         $heroTc->appendChild($this->buildBodyParagraph($dom, (string) ($penawaran->judul_penawaran ?: $penawaran->perihal), 34, 'FFFFFF', 140, true, false));
         $subtitle = (string) ($penawaran->caption_produk ?: 'Program Asesmen Psikologi Digital, Talent Mapping, Konseling & Executive Dashboard Berbasis Data — Jatidiri.app');
@@ -1063,7 +1063,7 @@ class PenawaranDocxService
                 }
                 $tc = $this->makeCell($dom, $item['w'], 'FFFFFF', ['top' => $border, 'left' => $border, 'bottom' => $border, 'right' => $border], [140, 160, 140, 160]);
                 $tc->appendChild($this->buildBodyParagraph($dom, $item['lbl'], 13, '6B7280', 40, false, false));
-                $tc->appendChild($this->buildBodyParagraph($dom, $item['val'], 17, '3D3BF3', 0, true, false));
+                $tc->appendChild($this->buildBodyParagraph($dom, $item['val'], 17, '4F4FF0', 0, true, false));
                 $htr->appendChild($tc);
             }
             $htbl->appendChild($htr);
@@ -1082,7 +1082,7 @@ class PenawaranDocxService
         $pPr->appendChild($this->wEl($dom, 'spacing', ['before' => '200', 'after' => '160', 'line' => '280', 'lineRule' => 'exact']));
         $p->appendChild($pPr);
 
-        $p->appendChild($this->buildTextRun($dom, '[' . $num . ']  ', 20, true, '3D3BF3'));
+        $p->appendChild($this->buildTextRun($dom, '[' . $num . ']  ', 20, true, '4F4FF0'));
         $p->appendChild($this->buildTextRun($dom, $title, 22, true, '111827'));
         return $p;
     }
@@ -1106,7 +1106,7 @@ class PenawaranDocxService
             $tr = $this->wEl($dom, 'tr');
             $tc = $this->makeCell($dom, $totalW, 'FFFFFF', ['top' => $border, 'left' => $border, 'bottom' => $border, 'right' => $border], [150, 200, 140, 200]);
             if (!empty($blk['heading'])) {
-                $tc->appendChild($this->buildBodyParagraph($dom, (string) $blk['heading'], 16, '2623B8', 90, true, false));
+                $tc->appendChild($this->buildBodyParagraph($dom, (string) $blk['heading'], 16, '0E0E82', 90, true, false));
             }
             foreach ((array) $blk['items'] as $li) {
                 $p = $this->wEl($dom, 'p');
@@ -1143,7 +1143,7 @@ class PenawaranDocxService
                 }
                 $tc = $this->makeCell($dom, $col['w'], 'FFFFFF', ['top' => $border, 'left' => $border, 'bottom' => $border, 'right' => $border], [150, 170, 140, 170]);
                 if ($col['title'] !== '') {
-                    $tc->appendChild($this->buildBodyParagraph($dom, $col['title'], 16, '2623B8', 90, true, false));
+                    $tc->appendChild($this->buildBodyParagraph($dom, $col['title'], 16, '0E0E82', 90, true, false));
                 }
                 if (count($col['items']) === 0) {
                     $tc->appendChild($this->buildBodyParagraph($dom, '', 15, '374151', 0, false, false));
@@ -1198,7 +1198,7 @@ class PenawaranDocxService
                     for ($c = 0; $c < $colCount; $c++) {
                         $hText = (string) ($headers[$c] ?? '');
                         $isR = $c === $colCount - 1 && (stripos($hText, 'rp') !== false || stripos($hText, 'jumlah') !== false || stripos($hText, 'total') !== false || stripos($hText, 'harga') !== false);
-                        $tc = $this->makeCell($dom, $widths[$c], '2623B8', [], [120, 140, 120, 140], 'center');
+                        $tc = $this->makeCell($dom, $widths[$c], '0E0E82', [], [120, 140, 120, 140], 'center');
                         $p = $this->buildBodyParagraph($dom, $hText, 15, 'FFFFFF', 0, true, false);
                         if ($isR) {
                             $p->firstChild?->appendChild($this->wEl($dom, 'jc', ['val' => 'right']));
@@ -1231,14 +1231,14 @@ class PenawaranDocxService
                 if (!empty($blk['footer_label']) || !empty($blk['footer_value'])) {
                     $tr = $this->wEl($dom, 'tr');
                     if ($colCount > 1) {
-                        $tcLbl = $this->makeCell($dom, array_sum(array_slice($widths, 0, $colCount - 1)), 'EEF2FF', [], [110, 140, 110, 140], 'center', $colCount - 1);
+                        $tcLbl = $this->makeCell($dom, array_sum(array_slice($widths, 0, $colCount - 1)), 'E6EFF7', [], [110, 140, 110, 140], 'center', $colCount - 1);
                         $pLbl = $this->buildBodyParagraph($dom, (string) ($blk['footer_label'] ?: 'Total'), 17, '1E1B8E', 0, true, false);
                         $pLbl->firstChild?->appendChild($this->wEl($dom, 'jc', ['val' => 'right']));
                         $tcLbl->appendChild($pLbl);
                         $tr->appendChild($tcLbl);
                     }
-                    $tcVal = $this->makeCell($dom, $widths[$colCount - 1], 'EEF2FF', [], [110, 140, 110, 140], 'center');
-                    $pVal = $this->buildBodyParagraph($dom, (string) ($blk['footer_value'] ?? ''), 17, '3D3BF3', 0, true, false);
+                    $tcVal = $this->makeCell($dom, $widths[$colCount - 1], 'E6EFF7', [], [110, 140, 110, 140], 'center');
+                    $pVal = $this->buildBodyParagraph($dom, (string) ($blk['footer_value'] ?? ''), 17, '4F4FF0', 0, true, false);
                     $pVal->firstChild?->appendChild($this->wEl($dom, 'jc', ['val' => 'right']));
                     $tcVal->appendChild($pVal);
                     $tr->appendChild($tcVal);
@@ -1250,7 +1250,7 @@ class PenawaranDocxService
         } elseif ($type === 'highlight_box') {
             [$tbl] = $this->createStyledTable($dom, [$totalW], $totalW);
             $tr = $this->wEl($dom, 'tr');
-            $tc = $this->makeCell($dom, $totalW, '2522B5', [], [170, 220, 170, 220]);
+            $tc = $this->makeCell($dom, $totalW, '4F4FF0', [], [170, 220, 170, 220]);
             if (!empty($blk['label'])) {
                 $tc->appendChild($this->buildBodyParagraph($dom, (string) $blk['label'], 14, 'C7D2FE', 50, true, false));
             }
@@ -1294,7 +1294,7 @@ class PenawaranDocxService
                     $tr->appendChild($sc);
                 }
                 $tc = $this->makeCell($dom, $cw, 'FFFFFF', ['top' => $border, 'left' => $border, 'bottom' => $border, 'right' => $border], [140, 120, 140, 120]);
-                $tc->appendChild($this->buildBodyParagraph($dom, (string) ($c['label'] ?? '-'), 17, '3D3BF3', 40, true, false));
+                $tc->appendChild($this->buildBodyParagraph($dom, (string) ($c['label'] ?? '-'), 17, '4F4FF0', 40, true, false));
                 $tc->appendChild($this->buildBodyParagraph($dom, (string) ($c['value'] ?? '-'), 14, '6B7280', 0, false, false));
                 $tr->appendChild($tc);
             }
@@ -1320,7 +1320,7 @@ class PenawaranDocxService
         // Left: TTD card
         $tcLeft = $this->makeCell($dom, $leftW, 'FFFFFF', ['top' => $border, 'left' => $border, 'bottom' => $border, 'right' => $border], [180, 200, 180, 200]);
         $tcLeft->appendChild($this->buildBodyParagraph($dom, $tempatTanggal, 16, '6B7280', 40, false, false));
-        $tcLeft->appendChild($this->buildBodyParagraph($dom, 'JATIDIRI.APP • PT HEXAGON KARYATAMA INDONESIA', 15, '2623B8', 80, true, false));
+        $tcLeft->appendChild($this->buildBodyParagraph($dom, 'JATIDIRI.APP • PT HEXAGON KARYATAMA INDONESIA', 15, '0E0E82', 80, true, false));
 
         if ($penawaran->use_ttd_image && $ttdGraphicClone) {
             $cx = '1882400'; // ~148pt wide
@@ -1380,7 +1380,7 @@ class PenawaranDocxService
         $tcGap->appendChild($this->buildBodyParagraph($dom, '', 8, '111827', 0, false, false));
 
         // Right: Indigo CTA card
-        $tcRight = $this->makeCell($dom, $rightW, '2522B5', [], [200, 200, 200, 200], 'center');
+        $tcRight = $this->makeCell($dom, $rightW, '4F4FF0', [], [200, 200, 200, 200], 'center');
         $tcRight->appendChild($this->buildBodyParagraph($dom, "Kenali Dirimu,\nRaih Masa Depan Gemilang", 20, 'FFFFFF', 100, true, false));
         $tcRight->appendChild($this->buildBodyParagraph($dom, 'Langkah berikutnya: diskusi pemetaan kebutuhan untuk menetapkan sasaran peserta, layanan, dan jadwal pelaksanaan.', 15, 'DCE1FF', 120, false, false));
         $tcRight->appendChild($this->buildBodyParagraph($dom, 'www.jatidiri.app', 15, 'FFFFFF', 0, true, false));

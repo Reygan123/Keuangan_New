@@ -43,6 +43,10 @@
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 Surat Penawaran (AI)
             </a>
+            <a href="{{ route('admin.surat-audiensi.create') }}" class="px-4 py-2 bg-[#4F4FF0] hover:bg-[#0E0E82] text-white text-[12.5px] font-semibold rounded-xl shadow-xs transition-colors flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                Surat Audiensi (AI)
+            </a>
             <a href="{{ route('admin.invoices.create') }}" class="px-3.5 py-2 bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] text-[12.5px] font-semibold rounded-xl border border-[#BFDBFE] transition-colors">
                 + Invoice
             </a>
@@ -99,9 +103,10 @@
             <h2 class="text-[13px] font-bold uppercase tracking-wider text-[#64748B]">Ringkasan Surat &amp; Arsip</h2>
             <a href="{{ route('admin.surat.index') }}" class="text-[12px] font-semibold text-[#3B41E3] hover:underline">Buka Arsip Surat &rarr;</a>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
             @php
                 $suratCards = [
+                    ['label' => 'Surat Audiensi', 'count' => $statsSurat['audiensi'], 'route' => route('admin.surat-audiensi.index')],
                     ['label' => 'Surat Penyerahan', 'count' => $statsSurat['penyerahan'], 'route' => route('admin.surat-penyerahan.index')],
                     ['label' => 'Surat Pemberitahuan', 'count' => $statsSurat['pemberitahuan'], 'route' => route('admin.surat-pemberitahuan.index')],
                     ['label' => 'Surat Pernyataan', 'count' => $statsSurat['pernyataan'], 'route' => route('admin.surat-pernyataan.index')],

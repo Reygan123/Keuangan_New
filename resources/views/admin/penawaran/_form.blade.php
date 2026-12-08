@@ -116,12 +116,12 @@
                         </div>
                         <p class="text-[10.5px] text-[#64748B] mt-1">Korporat biru #0052CC, bersih &amp; formal</p>
                     </button>
-                    <button type="button" id="btnBrandJatidiri" onclick="selectTipeSurat('jatidiri')" class="text-left p-3 rounded-2xl border-2 transition-all {{ $valTipeSurat === 'jatidiri' ? 'border-[#3D3BF3] bg-[#EEF2FF]' : 'border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#CBD5E1]' }}">
+                    <button type="button" id="btnBrandJatidiri" onclick="selectTipeSurat('jatidiri')" class="text-left p-3 rounded-2xl border-2 transition-all {{ $valTipeSurat === 'jatidiri' ? 'border-[#4F4FF0] bg-[#E6EFF7]' : 'border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#CBD5E1]' }}">
                         <div class="flex items-center justify-between">
                             <span class="text-[12.5px] font-bold text-[#0F172A]">Jatidiri.app</span>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E0E4FF] text-[#3D3BF3]">PROPOSAL</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E6EFF7] text-[#4F4FF0]">PROPOSAL</span>
                         </div>
-                        <p class="text-[10.5px] text-[#64748B] mt-1">Indigo #2522B5 &amp; kartu putih melayang</p>
+                        <p class="text-[10.5px] text-[#4B5563] mt-1">Jatidiri v2.0 (#4F4FF0) &amp; kanvas #F0F7FD</p>
                     </button>
                 </div>
             </div>
@@ -545,7 +545,7 @@ function selectTipeSurat(tipe, syncDefaults = true) {
     }
     if (btnJtd) {
         btnJtd.className = valid === 'jatidiri'
-            ? 'text-left p-3 rounded-2xl border-2 transition-all border-[#3D3BF3] bg-[#EEF2FF]'
+            ? 'text-left p-3 rounded-2xl border-2 transition-all border-[#4F4FF0] bg-[#E6EFF7]'
             : 'text-left p-3 rounded-2xl border-2 transition-all border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#CBD5E1]';
     }
 
@@ -560,7 +560,7 @@ function selectTipeSurat(tipe, syncDefaults = true) {
     if (badgeEl) {
         badgeEl.textContent = valid === 'jatidiri' ? 'JATIDIRI' : 'HEXAGON';
         badgeEl.className = valid === 'jatidiri'
-            ? 'text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#E0E4FF] text-[#3D3BF3] border border-[#C7D2FE]'
+            ? 'text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#E6EFF7] text-[#4F4FF0] border border-[#CBD5E1]'
             : 'text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#EEF2FF] text-[#3B41E3] border border-[#C7D2FE]';
     }
 
@@ -1181,7 +1181,7 @@ function renderJatidiriSectionHeadingHtml(numBadge, titleText, subtitleText = ''
         <table style="width: 100%; border-collapse: collapse; margin-top: 2px; margin-bottom: 8px;">
             <tr>
                 <td style="width: 26px; vertical-align: middle;">
-                    <div style="width: 22px; height: 22px; line-height: 22px; border-radius: 11px; background-color: #E0E4FF; color: #3D3BF3; font-size: 8.5px; font-weight: 700; text-align: center;">${escapeHtml(numBadge)}</div>
+                    <div style="width: 22px; height: 22px; line-height: 22px; border-radius: 11px; background-color: #E6EFF7; color: #4F4FF0; font-size: 8.5px; font-weight: 700; text-align: center;">${escapeHtml(numBadge)}</div>
                 </td>
                 <td style="padding-left: 6px; vertical-align: middle;">
                     <div style="font-size: 11.5px; font-weight: 700; color: #111827; line-height: 1.25;">${escapeHtml(titleText)}</div>
@@ -1203,12 +1203,12 @@ function renderJatidiriFlexibleSectionsHtml(sections) {
             }
             if (t === 'bullets') {
                 const liRows = (blk.items || []).map(li => `<tr><td style="width: 16px; font-size: 8px; font-weight: 700; color: #4F46E5; vertical-align: top; padding-bottom: 4.5px;">&bull;</td><td style="font-size: 8.2px; color: #374151; line-height: 1.45; vertical-align: top; padding-bottom: 4.5px;">${escapeHtml(li)}</td></tr>`).join('');
-                return `<div style="background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 12px 15px; margin-bottom: 10px;">${blk.heading ? `<div style="font-size: 8.2px; font-weight: 700; color: #2623B8; margin-bottom: 7px;">${escapeHtml(blk.heading)}</div>` : ''}<table style="width: 100%; border-collapse: collapse;">${liRows}</table></div>`;
+                return `<div style="background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 12px 15px; margin-bottom: 10px;">${blk.heading ? `<div style="font-size: 8.2px; font-weight: 700; color: #0E0E82; margin-bottom: 7px;">${escapeHtml(blk.heading)}</div>` : ''}<table style="width: 100%; border-collapse: collapse;">${liRows}</table></div>`;
             }
             if (t === 'two_col_cards') {
                 const lRows = (blk.left_items || []).map(li => `<tr><td style="width: 14px; font-size: 7.8px; font-weight: 700; color: #4F46E5; vertical-align: top; padding-bottom: 4px;">&bull;</td><td style="font-size: 7.8px; color: #374151; line-height: 1.42; vertical-align: top; padding-bottom: 4px;">${escapeHtml(li)}</td></tr>`).join('');
                 const rRows = (blk.right_items || []).map(li => `<tr><td style="width: 14px; font-size: 7.8px; font-weight: 700; color: #4F46E5; vertical-align: top; padding-bottom: 4px;">&bull;</td><td style="font-size: 7.8px; color: #374151; line-height: 1.42; vertical-align: top; padding-bottom: 4px;">${escapeHtml(li)}</td></tr>`).join('');
-                return `<table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;"><tr><td style="width: 49%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 12px 14px; vertical-align: top;">${blk.left_title ? `<div style="font-size: 8.2px; font-weight: 700; color: #2623B8; margin-bottom: 7px;">${escapeHtml(blk.left_title)}</div>` : ''}<table style="width: 100%; border-collapse: collapse;">${lRows}</table></td><td style="width: 2%;"></td><td style="width: 49%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 12px 14px; vertical-align: top;">${blk.right_title ? `<div style="font-size: 8.2px; font-weight: 700; color: #2623B8; margin-bottom: 7px;">${escapeHtml(blk.right_title)}</div>` : ''}<table style="width: 100%; border-collapse: collapse;">${rRows}</table></td></tr></table>`;
+                return `<table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;"><tr><td style="width: 49%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 12px 14px; vertical-align: top;">${blk.left_title ? `<div style="font-size: 8.2px; font-weight: 700; color: #0E0E82; margin-bottom: 7px;">${escapeHtml(blk.left_title)}</div>` : ''}<table style="width: 100%; border-collapse: collapse;">${lRows}</table></td><td style="width: 2%;"></td><td style="width: 49%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 12px 14px; vertical-align: top;">${blk.right_title ? `<div style="font-size: 8.2px; font-weight: 700; color: #0E0E82; margin-bottom: 7px;">${escapeHtml(blk.right_title)}</div>` : ''}<table style="width: 100%; border-collapse: collapse;">${rRows}</table></td></tr></table>`;
             }
             if (t === 'table') {
                 const headers = blk.headers || [];
@@ -1216,21 +1216,21 @@ function renderJatidiriFlexibleSectionsHtml(sections) {
                 const colCount = Math.max(headers.length, (rows[0] || []).length, 1);
                 const thHtml = headers.length ? `<thead><tr>${headers.map((h, hi) => {
                     const isR = hi === headers.length - 1 && /rp|jumlah|total|harga/i.test(h);
-                    return `<th style="background-color: #2623B8; padding: 7px 10px; font-size: 7.6px; font-weight: 700; color: #FFFFFF; text-align: ${isR ? 'right' : 'left'};">${escapeHtml(h)}</th>`;
+                    return `<th style="background-color: #0E0E82; padding: 7px 10px; font-size: 7.6px; font-weight: 700; color: #FFFFFF; text-align: ${isR ? 'right' : 'left'};">${escapeHtml(h)}</th>`;
                 }).join('')}</tr></thead>` : '';
                 const trHtml = rows.map(r => `<tr>${r.map((cell, ci) => {
                     const hdr = headers[ci] || '';
                     const isR = ci === r.length - 1 && /rp|jumlah|total|harga/i.test(hdr);
                     return `<td style="padding: 7px 10px; border-bottom: 1px solid #F1F5F9; font-size: 8px; color: ${ci === 0 ? '#111827' : '#4B5563'}; font-weight: ${ci === 0 ? '700' : '400'}; text-align: ${isR ? 'right' : 'left'}; vertical-align: top; line-height: 1.4;">${nl2brHtml(cell)}</td>`;
                 }).join('')}</tr>`).join('');
-                const footHtml = (blk.footer_label || blk.footer_value) ? `<tr><td colspan="${Math.max(1, colCount - 1)}" style="background-color: #EEF2FF; padding: 7px 10px; font-size: 8.4px; font-weight: 700; color: #1E1B8E; text-align: right;">${escapeHtml(blk.footer_label || 'Total')}</td><td style="background-color: #EEF2FF; padding: 7px 10px; font-size: 8.4px; font-weight: 700; color: #3D3BF3; text-align: right; white-space: nowrap;">${escapeHtml(blk.footer_value || '')}</td></tr>` : '';
+                const footHtml = (blk.footer_label || blk.footer_value) ? `<tr><td colspan="${Math.max(1, colCount - 1)}" style="background-color: #E6EFF7; padding: 7px 10px; font-size: 8.4px; font-weight: 700; color: #0E0E82; text-align: right;">${escapeHtml(blk.footer_label || 'Total')}</td><td style="background-color: #E6EFF7; padding: 7px 10px; font-size: 8.4px; font-weight: 700; color: #4F4FF0; text-align: right; white-space: nowrap;">${escapeHtml(blk.footer_value || '')}</td></tr>` : '';
                 return `<div style="background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden; margin-bottom: 10px;"><table style="width: 100%; border-collapse: collapse;">${thHtml}<tbody>${trHtml}${footHtml}</tbody></table></div>`;
             }
             if (t === 'highlight_box') {
-                return `<div style="margin: 6px 0 11px 0; background-color: #2522B5; background-image: linear-gradient(135deg, #18149E 0%, #3E40F4 100%); border-radius: 12px; padding: 12px 16px; color: #FFFFFF;">${blk.label ? `<div style="font-size: 7px; font-weight: 700; color: #C7D2FE; letter-spacing: 0.4px;">${escapeHtml(blk.label)}</div>` : ''}${blk.amount ? `<div style="font-size: 13px; font-weight: 700; color: #FFFFFF; margin: 3px 0 4px 0;">${escapeHtml(blk.amount)}</div>` : ''}${blk.terbilang ? `<div style="font-size: 7.4px; font-weight: 700; color: #E0E7FF;">${escapeHtml(blk.terbilang)}</div>` : ''}${blk.note ? `<div style="font-size: 6.8px; color: #C7D2FE; margin-top: 3px;">${escapeHtml(blk.note)}</div>` : ''}</div>`;
+                return `<div style="margin: 6px 0 11px 0; background-color: #4F4FF0; background-image: linear-gradient(135deg, #4F4FF0 0%, #0E0E82 100%); border-radius: 12px; padding: 12px 16px; color: #FFFFFF;">${blk.label ? `<div style="font-size: 7px; font-weight: 700; color: #C7D2FE; letter-spacing: 0.4px;">${escapeHtml(blk.label)}</div>` : ''}${blk.amount ? `<div style="font-size: 13px; font-weight: 700; color: #FFFFFF; margin: 3px 0 4px 0;">${escapeHtml(blk.amount)}</div>` : ''}${blk.terbilang ? `<div style="font-size: 7.4px; font-weight: 700; color: #E0E7FF;">${escapeHtml(blk.terbilang)}</div>` : ''}${blk.note ? `<div style="font-size: 6.8px; color: #C7D2FE; margin-top: 3px;">${escapeHtml(blk.note)}</div>` : ''}</div>`;
             }
             if (t === 'summary_cards') {
-                const cHtml = (blk.cards || []).slice(0, 4).map((c, idx) => `${idx > 0 ? '<td style="width: 1.33%;"></td>' : ''}<td style="width: 24%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px 8px; vertical-align: top;"><div style="font-size: 9.5px; font-weight: 700; color: #3D3BF3; margin-bottom: 3px;">${escapeHtml(c.label || '-')}</div><div style="font-size: 7px; color: #6B7280; line-height: 1.3;">${escapeHtml(c.value || '-')}</div></td>`).join('');
+                const cHtml = (blk.cards || []).slice(0, 4).map((c, idx) => `${idx > 0 ? '<td style="width: 1.33%;"></td>' : ''}<td style="width: 24%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 10px 8px; vertical-align: top;"><div style="font-size: 9.5px; font-weight: 700; color: #4F4FF0; margin-bottom: 3px;">${escapeHtml(c.label || '-')}</div><div style="font-size: 7px; color: #6B7280; line-height: 1.3;">${escapeHtml(c.value || '-')}</div></td>`).join('');
                 return `${blk.caption ? `<div style="font-size: 7px; font-weight: 700; color: #4F46E5; letter-spacing: 0.4px; margin: 4px 0 6px 0;">${escapeHtml(blk.caption)}</div>` : ''}<table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;"><tr>${cHtml}</tr></table>`;
             }
             return '';
@@ -1252,41 +1252,41 @@ function renderJatidiriPreview(draft, meta) {
             <tr>
                 <td style="width: 32%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 9px 12px; vertical-align: top;">
                     <div style="font-size: 6.8px; color: #6B7280;">Cakupan / Jumlah</div>
-                    <div style="font-size: 9.2px; font-weight: 700; color: #3D3BF3; margin-top: 2px;">${escapeHtml(draft.highlight_jumlah || '-')}</div>
+                    <div style="font-size: 9.2px; font-weight: 700; color: #4F4FF0; margin-top: 2px;">${escapeHtml(draft.highlight_jumlah || '-')}</div>
                 </td>
                 <td style="width: 2%;"></td>
                 <td style="width: 32%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 9px 12px; vertical-align: top;">
                     <div style="font-size: 6.8px; color: #6B7280;">Program Utama</div>
-                    <div style="font-size: 9.2px; font-weight: 700; color: #3D3BF3; margin-top: 2px;">${escapeHtml(draft.highlight_produk || '-')}</div>
+                    <div style="font-size: 9.2px; font-weight: 700; color: #4F4FF0; margin-top: 2px;">${escapeHtml(draft.highlight_produk || '-')}</div>
                 </td>
                 <td style="width: 2%;"></td>
                 <td style="width: 32%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 9px 12px; vertical-align: top;">
                     <div style="font-size: 6.8px; color: #6B7280;">Estimasi / Skema</div>
-                    <div style="font-size: 9.2px; font-weight: 700; color: #3D3BF3; margin-top: 2px;">${escapeHtml(draft.highlight_harga_satuan || '-')}</div>
+                    <div style="font-size: 9.2px; font-weight: 700; color: #4F4FF0; margin-top: 2px;">${escapeHtml(draft.highlight_harga_satuan || '-')}</div>
                 </td>
             </tr>
         </table>
     ` : '';
 
     const coverHtml = `
-        <div class="relative mb-5 shadow-[0_10px_28px_rgba(30,27,75,0.10)] border border-[#E2E8F0] overflow-hidden" style="width: 595px; height: 842px; background-color: #F4F6FD;">
+        <div class="relative mb-5 shadow-[0_10px_28px_rgba(30,27,75,0.10)] border border-[#E2E8F0] overflow-hidden" style="width: 595px; height: 842px; background-color: #F0F7FD;">
             <img src="${ASSET_URLS.headerJatidiri}" style="position: absolute; top: 0; left: 0; width: 595px; height: 84px; display: block;">
             <img src="${ASSET_URLS.footerJatidiri}" style="position: absolute; bottom: 0; left: 0; width: 595px; height: 64px; display: block;">
             <div style="padding: 96px 38px 72px 38px;">
                 <div style="width: 519px;">
                     <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px;">
                         <tr>
-                            <td style="text-align: left;"><span style="display: inline-block; background-color: #E0E4FF; color: #3D3BF3; font-size: 7.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px;">&bull;&nbsp; Dokumen Penawaran Kerja Sama</span></td>
+                            <td style="text-align: left;"><span style="display: inline-block; background-color: #E6EFF7; color: #4F4FF0; font-size: 7.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px;">&bull;&nbsp; Dokumen Penawaran Kerja Sama</span></td>
                             <td style="text-align: right;"><span style="display: inline-block; background-color: #FCE8E8; color: #B91C1C; font-size: 7px; font-weight: 700; letter-spacing: 0.4px; padding: 4px 11px; border-radius: 999px;">&bull;&nbsp; RAHASIA / TERBATAS</span></td>
                         </tr>
                     </table>
-                    <div style="background-color: #2522B5; background-image: linear-gradient(135deg, #18149E 0%, #3E40F4 100%); border-radius: 16px; padding: 34px 28px 28px 28px; color: #FFFFFF; margin-bottom: 14px;">
+                    <div style="background-color: #4F4FF0; background-image: linear-gradient(135deg, #4F4FF0 0%, #0E0E82 100%); border-radius: 16px; padding: 34px 28px 28px 28px; color: #FFFFFF; margin-bottom: 14px;">
                         <div style="margin-bottom: 12px;"><span style="display: inline-block; background-color: #3636C7; border: 1px solid #5D5FF5; color: #E0E7FF; font-size: 7px; font-weight: 700; letter-spacing: 0.8px; padding: 4px 12px; border-radius: 999px;">PENAWARAN &bull; ${escapeHtml(tahunSurat)}</span></div>
                         <div style="font-size: 19px; font-weight: 700; color: #FFFFFF; line-height: 1.25; margin-bottom: 10px;">${escapeHtml(draft.judul_penawaran || draft.perihal || 'Proposal Kerja Sama Jatidiri')}</div>
                         <div style="font-size: 8.5px; color: #DCE1FF; line-height: 1.5; margin-bottom: 22px;">${escapeHtml(draft.caption_produk || 'Program Asesmen Psikologi Digital, Talent Mapping, Konseling & Executive Dashboard Berbasis Data — Jatidiri.app')}</div>
                         <table style="border-collapse: collapse;">
                             <tr>
-                                <td style="background-color: #FFFFFF; color: #18149E; font-size: 8px; font-weight: 700; padding: 6px 14px; border-radius: 999px;">Jatidiri.app</td>
+                                <td style="background-color: #FFFFFF; color: #0E0E82; font-size: 8px; font-weight: 700; padding: 6px 14px; border-radius: 999px;">Jatidiri.app</td>
                                 <td style="color: #C7D2FE; font-size: 9px; padding: 0 8px; font-weight: 700;">&times;</td>
                                 <td style="background-color: #3131C4; border: 1px solid #6366F1; color: #FFFFFF; font-size: 8px; font-weight: 700; padding: 6px 14px; border-radius: 999px;">${escapeHtml((draft.kepada_nama || 'Calon Mitra').slice(0, 42))}</td>
                             </tr>
@@ -1332,7 +1332,7 @@ function renderJatidiriPreview(draft, meta) {
             <tr>
                 <td style="width: 57%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 14px 16px; vertical-align: top;">
                     <div style="font-size: 8px; color: #6B7280;">${escapeHtml(meta.tempatTanggal)}</div>
-                    <div style="font-size: 8.5px; font-weight: 700; color: #2623B8; margin-top: 2px; margin-bottom: 6px;">JATIDIRI.APP &bull; PT HEXAGON KARYATAMA INDONESIA</div>
+                    <div style="font-size: 8.5px; font-weight: 700; color: #0E0E82; margin-top: 2px; margin-bottom: 6px;">JATIDIRI.APP &bull; PT HEXAGON KARYATAMA INDONESIA</div>
                     ${meta.useTtd
                         ? `<div style="margin: 4px 0;"><img src="${ASSET_URLS.ttdJatidiri}" alt="TTD Jatidiri" style="width: 148px; height: auto; display: block;"></div>`
                         : `<div style="height: 44px; border-bottom: 1px dashed #D1D5DB; margin-bottom: 6px; width: 150px;"></div>`
@@ -1341,10 +1341,10 @@ function renderJatidiriPreview(draft, meta) {
                     <div style="font-size: 7.5px; color: #6B7280;">${escapeHtml(meta.pJab)}</div>
                 </td>
                 <td style="width: 3%;"></td>
-                <td style="width: 40%; background-color: #2522B5; background-image: linear-gradient(135deg, #18149E 0%, #3E40F4 100%); border-radius: 12px; padding: 15px 16px; vertical-align: middle; color: #FFFFFF;">
+                <td style="width: 40%; background-color: #4F4FF0; background-image: linear-gradient(135deg, #4F4FF0 0%, #0E0E82 100%); border-radius: 12px; padding: 15px 16px; vertical-align: middle; color: #FFFFFF;">
                     <div style="font-size: 10.5px; font-weight: 700; line-height: 1.3; color: #FFFFFF;">Kenali Dirimu,<br>Raih Masa Depan Gemilang</div>
                     <div style="font-size: 7.5px; color: #DCE1FF; line-height: 1.45; margin-top: 8px; margin-bottom: 12px;">Langkah berikutnya: diskusi pemetaan kebutuhan untuk menetapkan sasaran peserta, layanan, dan jadwal pelaksanaan.</div>
-                    <div style="display: inline-block; background-color: #FFFFFF; color: #2522B5; font-size: 7.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px;">www.jatidiri.app</div>
+                    <div style="display: inline-block; background-color: #FFFFFF; color: #0E0E82; font-size: 7.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px;">www.jatidiri.app</div>
                 </td>
             </tr>
         </table>
@@ -1369,15 +1369,15 @@ function renderJatidiriPreview(draft, meta) {
 
         const hlRows = draft.ketentuan_harga_layanan.filter(r => r.text.trim() !== '').map(r => `<tr><td style="width: 12px; font-size: 7.5px; font-weight: 700; color: #4F46E5; vertical-align: top; padding-bottom: 4px;">&bull;</td><td style="font-size: 7.5px; color: #374151; line-height: 1.4; vertical-align: top; padding-bottom: 4px;">${r.title ? `<strong style="color: #111827;">${escapeHtml(r.title)}:</strong> ` : ''}${escapeHtml(r.text)}</td></tr>`).join('');
         const admRows = draft.ketentuan_administrasi.filter(r => r.text.trim() !== '').map(r => `<tr><td style="width: 12px; font-size: 7.5px; font-weight: 700; color: #4F46E5; vertical-align: top; padding-bottom: 4px;">&bull;</td><td style="font-size: 7.5px; color: #374151; line-height: 1.4; vertical-align: top; padding-bottom: 4px;">${escapeHtml(r.text)}</td></tr>`).join('');
-        const statCards = draft.ringkasan_kartu.slice(0, 4).map((c, i) => `${i > 0 ? '<td style="width: 1.33%;"></td>' : ''}<td style="width: 24%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 9px 8px; vertical-align: top;"><div style="font-size: 8.5px; font-weight: 700; color: #3D3BF3;">${escapeHtml(c.label || '-')}</div><div style="font-size: 6.8px; color: #6B7280; margin-top: 2px; line-height: 1.3;">${escapeHtml(c.value || '-')}</div></td>`).join('');
+        const statCards = draft.ringkasan_kartu.slice(0, 4).map((c, i) => `${i > 0 ? '<td style="width: 1.33%;"></td>' : ''}<td style="width: 24%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 9px 8px; vertical-align: top;"><div style="font-size: 8.5px; font-weight: 700; color: #4F4FF0;">${escapeHtml(c.label || '-')}</div><div style="font-size: 6.8px; color: #6B7280; margin-top: 2px; line-height: 1.3;">${escapeHtml(c.value || '-')}</div></td>`).join('');
 
         bodyHtml = `
             ${renderJatidiriSectionHeadingHtml('1', 'Surat Pengantar & Gambaran Program', 'Penawaran kerja sama dan penyampaian proposal Jatidiri.app')}
             <div style="background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;">
-                <div style="font-size: 8.6px; font-weight: 700; color: #2623B8; margin-bottom: 6px; line-height: 1.45;">${nl2brHtml(draft.salam_pembuka || "Assalamu'alaikum warahmatullahi wabarakatuh.\nDengan hormat,")}</div>
+                <div style="font-size: 8.6px; font-weight: 700; color: #0E0E82; margin-bottom: 6px; line-height: 1.45;">${nl2brHtml(draft.salam_pembuka || "Assalamu'alaikum warahmatullahi wabarakatuh.\nDengan hormat,")}</div>
                 <div style="font-size: 8.6px; color: #1F2937; line-height: 1.55; text-align: justify;">${nl2brHtml(draft.paragraf_pembuka || 'Tuliskan brief dan klik "Susun dengan AI" untuk menyusun penawaran Jatidiri.')}</div>
             </div>
-            <div style="background-color: #2522B5; background-image: linear-gradient(135deg, #18149E 0%, #3E40F4 100%); border-radius: 12px; padding: 12px 16px; color: #FFFFFF; margin-bottom: 12px;">
+            <div style="background-color: #4F4FF0; background-image: linear-gradient(135deg, #4F4FF0 0%, #0E0E82 100%); border-radius: 12px; padding: 12px 16px; color: #FFFFFF; margin-bottom: 12px;">
                 <div style="font-size: 8.6px; font-weight: 700; color: #FFFFFF; margin-bottom: 3px;">Prinsip Kerja Sama Jatidiri.app</div>
                 <div style="font-size: 7.8px; color: #E0E7FF; line-height: 1.45;">Program dibangun sebagai sistem pendukung keputusan berbasis data &mdash; mengintegrasikan asesmen psikologi, Executive Dashboard, konsultasi tindak lanjut, layanan konseling profesional, serta menjaga kerahasiaan data peserta sesuai kode etik HIMPSI.</div>
             </div>
@@ -1386,26 +1386,26 @@ function renderJatidiriPreview(draft, meta) {
                 <table style="width: 100%; border-collapse: collapse;">
                     <thead>
                         <tr>
-                            <th style="width: 8%; background-color: #2623B8; padding: 7px 10px; font-size: 7.5px; font-weight: 700; color: #FFFFFF; text-align: left;">No</th>
-                            <th style="width: ${total > 0 ? '48%' : '62%'}; background-color: #2623B8; padding: 7px 10px; font-size: 7.5px; font-weight: 700; color: #FFFFFF; text-align: left;">Layanan / Komponen</th>
-                            <th style="width: 12%; background-color: #2623B8; padding: 7px 10px; font-size: 7.5px; font-weight: 700; color: #FFFFFF; text-align: left;">Qty</th>
-                            <th style="width: ${total > 0 ? '14%' : '18%'}; background-color: #2623B8; padding: 7px 10px; font-size: 7.5px; font-weight: 700; color: #FFFFFF; text-align: left;">Satuan</th>
-                            ${total > 0 ? '<th style="width: 18%; background-color: #2623B8; padding: 7px 10px; font-size: 7.5px; font-weight: 700; color: #FFFFFF; text-align: right;">Jumlah (Rp)</th>' : ''}
+                            <th style="width: 8%; background-color: #0E0E82; padding: 7px 10px; font-size: 7.5px; font-weight: 700; color: #FFFFFF; text-align: left;">No</th>
+                            <th style="width: ${total > 0 ? '48%' : '62%'}; background-color: #0E0E82; padding: 7px 10px; font-size: 7.5px; font-weight: 700; color: #FFFFFF; text-align: left;">Layanan / Komponen</th>
+                            <th style="width: 12%; background-color: #0E0E82; padding: 7px 10px; font-size: 7.5px; font-weight: 700; color: #FFFFFF; text-align: left;">Qty</th>
+                            <th style="width: ${total > 0 ? '14%' : '18%'}; background-color: #0E0E82; padding: 7px 10px; font-size: 7.5px; font-weight: 700; color: #FFFFFF; text-align: left;">Satuan</th>
+                            ${total > 0 ? '<th style="width: 18%; background-color: #0E0E82; padding: 7px 10px; font-size: 7.5px; font-weight: 700; color: #FFFFFF; text-align: right;">Jumlah (Rp)</th>' : ''}
                         </tr>
                     </thead>
                     <tbody>
                         ${itemRows}
-                        ${total > 0 ? `<tr><td colspan="4" style="background-color: #EEF2FF; padding: 7px 10px; font-size: 8.5px; font-weight: 700; color: #1E1B8E; text-align: right;">Total</td><td style="background-color: #EEF2FF; padding: 7px 10px; font-size: 8.5px; font-weight: 700; color: #3D3BF3; text-align: right; white-space: nowrap;">${formatRupiahNum(total)}</td></tr>` : ''}
+                        ${total > 0 ? `<tr><td colspan="4" style="background-color: #E6EFF7; padding: 7px 10px; font-size: 8.5px; font-weight: 700; color: #0E0E82; text-align: right;">Total</td><td style="background-color: #E6EFF7; padding: 7px 10px; font-size: 8.5px; font-weight: 700; color: #4F4FF0; text-align: right; white-space: nowrap;">${formatRupiahNum(total)}</td></tr>` : ''}
                     </tbody>
                 </table>
             </div>
-            ${total > 0 ? `<div style="margin-bottom: 12px; background-color: #2522B5; background-image: linear-gradient(135deg, #18149E 0%, #3E40F4 100%); border-radius: 12px; padding: 11px 16px; color: #FFFFFF;"><div style="font-size: 6.8px; font-weight: 700; color: #C7D2FE;">${escapeHtml(draft.label_nilai_penawaran || 'ESTIMASI NILAI INVESTASI PROGRAM')}</div><div style="font-size: 13px; font-weight: 700; color: #FFFFFF; margin: 2px 0 3px 0;">Rp ${formatRupiahNum(total)},-</div><div style="font-size: 7.2px; font-weight: 700; color: #E0E7FF;">TERBILANG: ${escapeHtml(terbilangUpper)}</div><div style="font-size: 6.8px; color: #C7D2FE; margin-top: 2px;">${escapeHtml(draft.ppn_note || '')}</div></div>` : ''}
+            ${total > 0 ? `<div style="margin-bottom: 12px; background-color: #4F4FF0; background-image: linear-gradient(135deg, #4F4FF0 0%, #0E0E82 100%); border-radius: 12px; padding: 11px 16px; color: #FFFFFF;"><div style="font-size: 6.8px; font-weight: 700; color: #C7D2FE;">${escapeHtml(draft.label_nilai_penawaran || 'ESTIMASI NILAI INVESTASI PROGRAM')}</div><div style="font-size: 13px; font-weight: 700; color: #FFFFFF; margin: 2px 0 3px 0;">Rp ${formatRupiahNum(total)},-</div><div style="font-size: 7.2px; font-weight: 700; color: #E0E7FF;">TERBILANG: ${escapeHtml(terbilangUpper)}</div><div style="font-size: 6.8px; color: #C7D2FE; margin-top: 2px;">${escapeHtml(draft.ppn_note || '')}</div></div>` : ''}
             ${renderJatidiriSectionHeadingHtml('3', 'Ruang Lingkup Layanan & Mekanisme', draft.pengantar_ketentuan || 'Alur pelaksanaan, etika kerahasiaan, dan kontak koordinasi')}
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
                 <tr>
-                    <td style="width: 49%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 11px 13px; vertical-align: top;"><div style="font-size: 8px; font-weight: 700; color: #2623B8; margin-bottom: 6px;">RUANG LINGKUP LAYANAN</div><table style="width: 100%; border-collapse: collapse;">${hlRows}</table></td>
+                    <td style="width: 49%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 11px 13px; vertical-align: top;"><div style="font-size: 8px; font-weight: 700; color: #0E0E82; margin-bottom: 6px;">RUANG LINGKUP LAYANAN</div><table style="width: 100%; border-collapse: collapse;">${hlRows}</table></td>
                     <td style="width: 2%;"></td>
-                    <td style="width: 49%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 11px 13px; vertical-align: top;"><div style="font-size: 8px; font-weight: 700; color: #2623B8; margin-bottom: 6px;">MEKANISME &amp; NARAHUBUNG</div><table style="width: 100%; border-collapse: collapse;">${admRows}</table></td>
+                    <td style="width: 49%; background-color: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 11px 13px; vertical-align: top;"><div style="font-size: 8px; font-weight: 700; color: #0E0E82; margin-bottom: 6px;">MEKANISME &amp; NARAHUBUNG</div><table style="width: 100%; border-collapse: collapse;">${admRows}</table></td>
                 </tr>
             </table>
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 12px;"><tr>${statCards}</tr></table>
@@ -1416,7 +1416,7 @@ function renderJatidiriPreview(draft, meta) {
 
     document.getElementById('livePreviewStack').innerHTML = `
         ${coverHtml}
-        <div class="relative shadow-[0_10px_28px_rgba(30,27,75,0.10)] border border-[#E2E8F0] overflow-hidden" style="width: 595px; min-height: 842px; background-color: #F4F6FD;">
+        <div class="relative shadow-[0_10px_28px_rgba(30,27,75,0.10)] border border-[#E2E8F0] overflow-hidden" style="width: 595px; min-height: 842px; background-color: #F0F7FD;">
             <img src="${ASSET_URLS.headerJatidiri}" style="position: absolute; top: 0; left: 0; width: 595px; height: 84px; display: block;">
             <img src="${ASSET_URLS.footerJatidiri}" style="position: absolute; bottom: 0; left: 0; width: 595px; height: 64px; display: block;">
             <div style="padding: 96px 38px 76px 38px;">

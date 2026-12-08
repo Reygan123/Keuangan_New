@@ -1,7 +1,9 @@
 {
     "sora": {
         "normal": "C:\\Project\\pmb-unpas\\Keuangan_New\\storage\\fonts\/sora_normal_0e7d0d298218755e524807d313761c97",
-        "bold": "sora_bold_9fe7eff10bbc9aa24dcadff2fcdf517c"
+        "bold": "sora_bold_9fe7eff10bbc9aa24dcadff2fcdf517c",
+        "500": "C:\\Project\\pmb-unpas\\Keuangan_New\\storage\\fonts\/sora_500_0133b203f22dddcc2ddf926ddda6f587",
+        "600": "C:\\Project\\pmb-unpas\\Keuangan_New\\storage\\fonts\/sora_600_6f8a24834940059ea8857f22a137a1ed"
     },
     "plus jakarta sans": {
         "normal": "D:\\laragon\\www\\Keuangan_New_V2\\storage\\fonts\/plus_jakarta_sans_normal_a61e26c3bf7a8dd6b37143de092efef8",

@@ -151,7 +151,7 @@
 
                 <!-- Dropdown Dokumen (Apple-style clean disclosure) -->
                 @php
-                $isDokumenActive = request()->routeIs(['admin.dokumen.*', 'admin.invoices.*', 'admin.receipts.*', 'admin.kuitansi.*', 'admin.nota.*', 'admin.faktur.*', 'admin.penawaran.*']);
+                $isDokumenActive = request()->routeIs(['admin.dokumen.*', 'admin.invoices.*', 'admin.receipts.*', 'admin.kuitansi.*', 'admin.nota.*', 'admin.faktur.*']);
                 @endphp
                 <div x-data="{ open: {{ ($isDokumenActive || $isSekretaris) ? 'true' : 'false' }} }">
                     <button @click="open = !open; if(window.innerWidth >= 1024) { sidebarExpanded = true; sidebarHovered = false; }"
@@ -190,14 +190,12 @@
                             class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.nota.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Nota</a>
                         <a href="{{ route('admin.faktur.index') }}" 
                             class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.faktur.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Faktur</a>
-                        <a href="{{ route('admin.penawaran.index') }}" 
-                            class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.penawaran.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Surat Penawaran</a>
                     </div>
                 </div>
 
                 <!-- Dropdown Surat -->
                 @php
-                $isSuratActive = request()->routeIs(['admin.surat-penyerahan.*', 'admin.surat-pemberitahuan.*', 'admin.surat-pernyataan.*', 'admin.berita-acara.*', 'admin.surat.*', 'admin.jenis-surat.*']);
+                $isSuratActive = request()->routeIs(['admin.penawaran.*', 'admin.surat-audiensi.*', 'admin.surat-penyerahan.*', 'admin.surat-pemberitahuan.*', 'admin.surat-pernyataan.*', 'admin.berita-acara.*', 'admin.surat.*', 'admin.jenis-surat.*']);
                 @endphp
                 <div x-data="{ open: {{ ($isSuratActive || $isSekretaris) ? 'true' : 'false' }} }">
                     <button @click="open = !open; if(window.innerWidth >= 1024) { sidebarExpanded = true; sidebarHovered = false; }"
@@ -226,6 +224,10 @@
                         x-transition:leave-end="opacity-0 -translate-y-1"
                         class="pl-8 pr-1 space-y-0.5 mt-0.5" 
                         :class="(!sidebarExpanded && !sidebarHovered) ? 'hidden' : ''">
+                        <a href="{{ route('admin.penawaran.index') }}" 
+                            class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.penawaran.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Surat Penawaran</a>
+                        <a href="{{ route('admin.surat-audiensi.index') }}" 
+                            class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.surat-audiensi.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Surat Audiensi</a>
                         <a href="{{ route('admin.surat-penyerahan.index') }}" 
                             class="block px-2.5 py-1 text-[12.5px] rounded-lg transition-all duration-150 active:scale-[0.98] {{ request()->routeIs('admin.surat-penyerahan.*') ? 'text-indigo-600 font-semibold bg-indigo-50/80' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 font-medium' }}">Surat Penyerahan</a>
                         <a href="{{ route('admin.surat-pemberitahuan.index') }}" 

@@ -29,7 +29,25 @@
                         autofocus
                         autocomplete="username"
                         placeholder="nama@hexagon.co.id" />
-                    <x-input-error :messages="$errors->get('email')" class="mt-1.5" />
+                    @php
+                        $emailErrors = $errors->get('email');
+                        $throttleSeconds = (int) session('login_throttle_seconds', 0);
+                        if ($throttleSeconds <= 0 && !empty($emailErrors)) {
+                            foreach ($emailErrors as $errMsg) {
+                                if (preg_match('/(\d+)\s*(?:seconds?|detik)/i', (string) $errMsg, $m)) {
+                                    $throttleSeconds = (int) $m[1];
+                                    break;
+                                }
+                            }
+                        }
+                    @endphp
+                    @if($throttleSeconds > 0)
+                        <p id="loginThrottleAlert" data-seconds="{{ $throttleSeconds }}" class="mt-1.5 text-sm text-red-600 font-medium">
+                            Terlalu banyak percobaan masuk. Silakan coba lagi dalam <span id="loginCountdownTimer" class="font-bold tabular-nums">{{ $throttleSeconds }}</span> detik.
+                        </p>
+                    @else
+                        <x-input-error :messages="$emailErrors" class="mt-1.5" />
+                    @endif
                 </div>
 
                 <!-- Password -->
@@ -62,7 +80,7 @@
 
                 <!-- Login Button -->
                 <div class="pt-2">
-                    <button type="submit" class="apple-button apple-button-primary w-full py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-semibold shadow-xs">
+                    <button id="loginSubmitBtn" type="submit" class="apple-button apple-button-primary w-full py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-semibold shadow-xs transition-opacity">
                         {{ __('Masuk ke Portal') }}
                     </button>
                 </div>
@@ -81,4 +99,51 @@
             </form>
         </div>
     </div>
+
+    <script>
+        (function () {
+            const alertEl = document.getElementById('loginThrottleAlert');
+            if (!alertEl) return;
+
+            let remaining = parseInt(alertEl.dataset.seconds || '0', 10);
+            const timerEl = document.getElementById('loginCountdownTimer');
+            const submitBtn = document.getElementById('loginSubmitBtn');
+            const defaultBtnText = submitBtn ? submitBtn.textContent.trim() : 'Masuk ke Portal';
+
+            if (!Number.isFinite(remaining) || remaining <= 0) return;
+
+            const syncUi = () => {
+                if (timerEl) {
+                    timerEl.textContent = String(remaining);
+                }
+                if (submitBtn) {
+                    if (remaining > 0) {
+                        submitBtn.disabled = true;
+                        submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
+                        submitBtn.textContent = `Coba lagi dalam ${remaining} detik`;
+                    } else {
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+                        submitBtn.textContent = defaultBtnText;
+                    }
+                }
+            };
+
+            syncUi();
+
+            const intervalId = window.setInterval(() => {
+                remaining -= 1;
+                if (remaining <= 0) {
+                    window.clearInterval(intervalId);
+                    remaining = 0;
+                    syncUi();
+                    alertEl.classList.remove('text-red-600');
+                    alertEl.classList.add('text-emerald-600');
+                    alertEl.textContent = 'Waktu tunggu selesai. Anda dapat mencoba masuk kembali sekarang.';
+                    return;
+                }
+                syncUi();
+            }, 1000);
+        })();
+    </script>
 </x-guest-layout>

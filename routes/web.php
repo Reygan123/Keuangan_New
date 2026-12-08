@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\PajakController;
 use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\Admin\PembayaranDimukaController;
 use App\Http\Controllers\Admin\PenawaranController;
+use App\Http\Controllers\Admin\SuratAudiensiController;
 use App\Http\Controllers\Admin\PenyusutanController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\QuickExpenseController;
@@ -188,6 +189,13 @@ Route::middleware(['auth', 'role:admin,sekretaris'])->prefix('admin')->name('adm
     Route::get('kuitansi/{kuitansi}/export', [PDFController::class, 'exportKuitansi'])->name('kuitansi.export');
     Route::get('faktur/{faktur}/export', [PDFController::class, 'exportFaktur'])->name('faktur.export');
     Route::get('penawaran/{penawaran}/export', [PDFController::class, 'exportPenawaran'])->name('penawaran.export');
+
+    Route::get('surat-audiensi/generate-nomor', [SuratAudiensiController::class, 'generateNomor'])->name('surat-audiensi.generate-nomor');
+    Route::post('surat-audiensi/ai-generate', [SuratAudiensiController::class, 'aiGenerate'])->name('surat-audiensi.ai-generate');
+    Route::post('surat-audiensi/ai-restyle', [SuratAudiensiController::class, 'aiRestyle'])->name('surat-audiensi.ai-restyle');
+    Route::get('surat-audiensi/{suratAudiensi}/export', [PDFController::class, 'exportAudiensi'])->name('surat-audiensi.export');
+    Route::get('surat-audiensi/{suratAudiensi}/export-word', [SuratAudiensiController::class, 'exportWord'])->name('surat-audiensi.export-word');
+    Route::resource('surat-audiensi', SuratAudiensiController::class);
 
     Route::resource('surat-pernyataan', SuratPernyataanController::class);
     Route::get('surat-pernyataan/generate/nomor-surat', [SuratPernyataanController::class, 'generateNomorSurat'])

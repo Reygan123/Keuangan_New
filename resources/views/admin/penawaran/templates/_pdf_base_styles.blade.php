@@ -29,7 +29,7 @@
         padding: 0;
         font-family: 'Sora', sans-serif;
         color: #1D1D1F;
-        background-color: {{ $isJatidiri ? '#F4F6FD' : '#FFFFFF' }};
+        background-color: {{ $isJatidiri ? '#F0F7FD' : '#FFFFFF' }};
         font-size: 9px;
         line-height: 1.45;
     }
